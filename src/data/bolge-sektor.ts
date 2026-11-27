@@ -928,11 +928,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -940,7 +940,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1005,11 +1005,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1017,7 +1017,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1083,11 +1083,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1095,7 +1095,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1161,11 +1161,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1173,7 +1173,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1237,11 +1237,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1249,7 +1249,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1314,11 +1314,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1326,7 +1326,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1391,11 +1391,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1403,7 +1403,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1468,11 +1468,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1480,7 +1480,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1545,11 +1545,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1557,7 +1557,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1622,11 +1622,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1634,7 +1634,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1699,11 +1699,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1711,7 +1711,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1776,11 +1776,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1788,7 +1788,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1853,11 +1853,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1865,7 +1865,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -1930,11 +1930,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -1942,7 +1942,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2007,11 +2007,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2019,7 +2019,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2084,11 +2084,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2096,7 +2096,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2161,11 +2161,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2173,7 +2173,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2238,11 +2238,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2250,7 +2250,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2315,11 +2315,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2327,7 +2327,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2392,11 +2392,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2404,7 +2404,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2469,11 +2469,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2481,7 +2481,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2546,11 +2546,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2558,7 +2558,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2623,11 +2623,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2635,7 +2635,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2700,11 +2700,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2712,7 +2712,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2777,11 +2777,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2789,7 +2789,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2854,11 +2854,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2866,7 +2866,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -2931,11 +2931,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -2943,7 +2943,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3008,11 +3008,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3020,7 +3020,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3085,11 +3085,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3097,7 +3097,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3162,11 +3162,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3174,7 +3174,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3239,11 +3239,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3251,7 +3251,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3316,11 +3316,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3328,7 +3328,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3393,11 +3393,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3405,7 +3405,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3470,11 +3470,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3482,7 +3482,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3547,11 +3547,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3559,7 +3559,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3624,11 +3624,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3636,7 +3636,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3701,11 +3701,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3713,7 +3713,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3778,11 +3778,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3790,7 +3790,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [
@@ -3855,11 +3855,11 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
     "icLinkler": [
       {
             "metin": "İş Güvenliği Uzmanlığı",
-            "href": "/hizmetler/is-guvenligi-uzmani"
+            "href": "/hizmetler/is-guvenligi-uzmanligi/"
       },
       {
             "metin": "İşyeri Hekimliği",
-            "href": "/hizmetler/isyeri-hekimi"
+            "href": "/hizmetler/isyeri-hekimligi/"
       },
       {
             "metin": "Risk Değerlendirmesi",
@@ -3867,7 +3867,7 @@ export const bolgeSektorSayfalari: BolgeSektorSayfa[] = [
       },
       {
             "metin": "Acil Durum Planı",
-            "href": "/hizmetler/acil-durum-plani"
+            "href": "/hizmetler/acil-durum-eylem-plani/"
       }
 ],
     "kaynaklar": [

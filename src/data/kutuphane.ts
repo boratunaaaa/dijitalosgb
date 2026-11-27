@@ -38,7 +38,14 @@ export type Form = {
   alanlar: FormAlani[];
 };
 
-export const formlar: Form[] = [
+/**
+ * DİKKAT (2026-11-27): Dizinin sonundaki `id: "f-44"…` kayıtları başka bir
+ * şemayla (baglanti/dosyaTuru, alan tanımı YOK) eklenmişti; dosyaları hiç
+ * yoktu ve sayfada `/formlar/undefined.pdf` kırık bağlantısı üretiyorlardı.
+ * Silinmediler; yalnız `slug` + `alanlar` taşıyan, PDF'i üretilebilen formlar
+ * yayımlanır. Bir kaydı yayına almak için Form şemasına çevirip alanlarını yazın.
+ */
+const tumFormlar = [
   {
     slug: "ramak-kala-bildirim-formu",
     ad: "Ramak kala olay bildirim formu",
@@ -1914,5 +1921,9 @@ export const formlar: Form[] = [
     dosyaTuru: "PDF",
   },
 ];
+
+export const formlar = (tumFormlar as unknown as Partial<Form>[]).filter(
+  (f): f is Form => typeof f.slug === 'string' && Array.isArray(f.alanlar)
+);
 
 export const formSayisi = formlar.length;

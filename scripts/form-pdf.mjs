@@ -35,15 +35,23 @@ async function chromeBul() {
 /** kutuphane.ts'i TypeScript derlemeden okumak için JSON'a çevirip değerlendiriyoruz. */
 async function formlariOku() {
   const kaynak = await readFile(path.join(kok, 'src/data/kutuphane.ts'), 'utf8');
-  const bas = kaynak.indexOf('export const formlar');
+  const bas = kaynak.indexOf('const tumFormlar');
   const dizi = kaynak.slice(kaynak.indexOf('[', bas), kaynak.indexOf('\n];', bas) + 2);
   // TS'e özgü tek şey tip ek açıklamaları değil, tırnak biçimi; doğrudan değerlendirilebilir.
-  return eval(dizi);
+  // Yalnız Form şemasındaki (slug + alanlar) kayıtlar basılır; bkz. kutuphane.ts notu.
+  return eval(dizi).filter((f) => f.slug && Array.isArray(f.alanlar));
 }
 
 const kac = (m) => String(m).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function alanHtml(a) {
+  // 2026-11-27: sonradan eklenen 21 form bu iki türü kullanıyor.
+  if (a.tip === 'metin-kutusu') {
+    return alanHtml({ tip: 'metin', etiket: a.etiket, satir: a.satir ?? 4 });
+  }
+  if (a.tip === 'coklu-secim') {
+    return alanHtml({ tip: 'tablo', basliklar: [a.etiket, 'Uygun', 'Uygun değil', 'Not'], satirSayisi: 0, satirlar: a.secenekler ?? [] });
+  }
   if (a.tip === 'satir') {
     const g = a.genislik === 'yarim' ? 'w50' : a.genislik === 'ucte' ? 'w33' : 'w100';
     return `<div class="alan ${g}"><span class="etiket">${kac(a.etiket)}</span><span class="cizgi"></span></div>`;

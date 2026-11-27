@@ -10,12 +10,19 @@ import TalepFormu from '~/components/TalepFormu.astro';
 const metadata = {
   title: 'Mobil Sağlık Taraması — İşe Giriş ve Periyodik Muayeneler İşyerinizde',
   description:
-    'İşe giriş ve periyodik muayeneler, tetkikleriyle birlikte işyerinizde. Odyometri, solunum fonksiyon testi, akciğer grafisi, EKG ve laboratuvar. İstanbul, Kocaeli ve Tekirdağ.',
+    'Sahra OSGB\'nin yetkili gezici iş sağlığı aracıyla tarama işyerinizde: odyometri, akciğer grafisi, kan tahlilleri, görme taraması. Mevcut OSGB\'nizi değiştirmeden. İstanbul, Kocaeli, Tekirdağ.',
 };
 
 const sayfaUrl = `${site.url}/mobil-saglik-taramasi/`;
 
-/** Araçta yapılabilen tetkikler ve hangi maruziyet için gerektiği. */
+/**
+ * Sahra OSGB'nin gezici iş sağlığı aracıyla sunulan tetkikler.
+ *
+ * KESİNLEŞEN LİSTE (kullanıcı, 2026-11-27): odyometri, akciğer grafisi, kan
+ * tahlilleri, görme taraması — ilgili izin kapsamı ve işyeri hekiminin
+ * tetkik istemine göre. Solunum fonksiyon testi ve EKG bu listede DEĞİL;
+ * teyit edilmeden geri eklenmez. Fiyat (iç bilgi) sitede yayımlanmaz.
+ */
 const tetkikler = [
   {
     ad: 'Odyometri',
@@ -24,31 +31,19 @@ const tetkikler = [
     ikon: 'ear',
   },
   {
-    ad: 'Solunum fonksiyon testi',
-    ne: 'Akciğer kapasitesi ölçümü',
-    kim: 'Toz, duman ve kimyasal buharına maruz kalanlar: kaynak, ahşap, tekstil, boyahane.',
-    ikon: 'lung',
-  },
-  {
     ad: 'Akciğer grafisi',
-    ne: 'Dijital göğüs röntgeni',
-    kim: 'Tozlu işlerde çalışanlar; pnömokonyoz taramasında esas tetkiktir. Akciğer grafisi ayrı yetkili mobil röntgen aracıyla gerçekleştirilir.',
+    ne: 'Göğüs röntgeni',
+    kim: 'Tozlu işlerde çalışanlar; pnömokonyoz taramasında esas tetkiktir.',
     ikon: 'xray',
   },
   {
-    ad: 'EKG',
-    ne: 'Elektrokardiyografi',
-    kim: 'Ağır bedensel iş yapanlar, yüksekte çalışanlar ve belirli yaş üstü çalışanlar.',
-    ikon: 'heart',
-  },
-  {
-    ad: 'Laboratuvar tetkikleri',
-    ne: 'Kan ve idrar örneklemesi',
-    kim: 'Kurşun, çözücü ve ağır metal gibi kimyasallara maruz kalanlar.',
+    ad: 'Kan tahlilleri',
+    ne: 'Laboratuvar tetkiki',
+    kim: 'Kurşun, çözücü ve ağır metal gibi kimyasallara maruz kalanlar ve hekimin gerekli gördüğü çalışanlar.',
     ikon: 'lab',
   },
   {
-    ad: 'Göz muayenesi',
+    ad: 'Görme taraması',
     ne: 'Görme keskinliği',
     kim: 'Ekranlı araçla çalışanlar, araç ve iş makinesi kullananlar.',
     ikon: 'eye',
@@ -91,7 +86,7 @@ const structuredData = [
         name: 'Muayeneler işyerinde yapılabilir mi?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Evet. Mobil sağlık aracıyla muayene ve tetkikler işyerinizde yapılır. Çalışanların tek tek sağlık kuruluşuna gitmesi gerekmez; aynı gün içinde çok sayıda çalışan taranır ve üretim durmaz.',
+          text: 'Evet. Mobil sağlık aracıyla muayene ve tetkikler işyerinizde yapılır. Çalışanların tek tek sağlık kuruluşuna gitmesi gerekmez; çok sayıda çalışan iş yerinde taranır ve üretim durmaz.',
         },
       },
     ],
@@ -117,8 +112,8 @@ const structuredData = [
     </Fragment>
     <Fragment slot="subtitle">
       İşyerinizdeki her çalışanın işe giriş muayenesi ve düzenli aralıklarla
-      periyodik muayenesi yaptırılmak zorundadır. <strong>Mobil sağlık aracı
-      işyerinize gelir; muayene ve tetkikler aynı gün, yerinde tamamlanır.</strong>
+      periyodik muayenesi yaptırılmak zorundadır. <strong>Sahra OSGB'nin yetkili gezici iş sağlığı aracı
+      işyerinize gelir; işyeri hekiminin istediği tetkikler yerinde yapılır.</strong>
     </Fragment>
     <Fragment slot="trust">
       <dl class="mt-9 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 border-t border-gray-200 dark:border-slate-700 pt-6">
@@ -128,7 +123,7 @@ const structuredData = [
         </div>
         <div>
           <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Tetkikler</dt>
-          <dd class="mt-1 font-semibold text-heading">Yetkili gezici İSG araçlarıyla yerinde tamamlanır</dd>
+          <dd class="mt-1 font-semibold text-heading">Sahra OSGB yetkili gezici araç</dd>
         </div>
         <div>
           <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Sevk ve yol</dt>
@@ -151,13 +146,19 @@ const structuredData = [
       <p class="mt-3 max-w-3xl text-muted">
         Sağlık taraması için sözleşmenizi bozmanız gerekmez. Tetkikler iş yerinizde yapılır, sonuçlar
         mevcut işyeri hekiminize teslim edilir; işe uygunluk değerlendirmesi ve rapor onun görevidir.
-        Hangi tetkiklerin gerektiğini de işyeri hekiminiz belirler.
+        Hangi tetkiklerin gerektiğini de işyeri hekiminiz belirler. Hizmet, mevzuattaki koşullara uygun
+        olarak Sahra OSGB'nin yetkili gezici iş sağlığı aracıyla verilir.
+      </p>
+      <p class="mt-3 max-w-3xl text-sm text-muted">
+        Öncelikli olarak 10 ve üzeri çalışanı olan iş yerlerine planlanır. Daha az çalışanınız varsa aynı
+        bölgedeki taramalarla birleştirerek planlama yapılabilir; talebinizi iletin, uygun tarihi birlikte
+        belirleyelim.
       </p>
       <ul class="mt-6 grid gap-4 sm:grid-cols-3">
         {
           [
             ['Sözleşmeniz sürer', 'Mevcut uzman ve hekim görevlendirmeniz olduğu gibi devam eder.'],
-            ['Tetkikler yerinde', 'Odyometri, solunum fonksiyon testi, akciğer grafisi, EKG ve laboratuvar iş yerinizde.'],
+            ['Tetkikler yerinde', 'Odyometri, akciğer grafisi, kan tahlilleri ve görme taraması; izin kapsamında ve hekiminizin tetkik istemine göre.'],
             ['Sonuçlar hekiminize', 'Tetkik sonuçları işyeri hekiminize iletilir. Sağlık verisi özel nitelikli kişisel veridir; ayrıntılı sonuçlar hekimle sınırlı tutulur.'],
           ].map(([b, a]) => (
             <li class="rounded-xl bg-white p-5 ring-1 ring-gray-200 dark:bg-slate-900 dark:ring-slate-700">
@@ -222,7 +223,7 @@ const structuredData = [
   <!-- Tetkikler -->
   <section id="tetkikler" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14 border-t border-gray-200 dark:border-slate-800 scroll-mt-24">
     <h2 class="text-2xl md:text-3xl font-bold font-heading text-heading mb-3">
-      Araçta yapılabilen tetkikler
+      Gezici araçta sunulan tetkikler
     </h2>
     <p class="text-muted max-w-3xl mb-8">
       Hangi çalışana hangi tetkikin gerektiğine işyeri hekimi, işin niteliğine ve
@@ -249,7 +250,7 @@ const structuredData = [
         [
           { n: 1, b: 'Çalışan listesi ve maruziyet', a: 'Kimin hangi işte çalıştığını çıkarıyoruz; tetkik listesi buradan belirleniyor.' },
           { n: 2, b: 'Takvim', a: 'Vardiya düzeninize göre gün ve saat planlanıyor; üretim akışı bozulmuyor.' },
-          { n: 3, b: 'Araç işyerinde', a: 'Muayene ve tetkikler aynı gün, işyerinizde tamamlanıyor.' },
+          { n: 3, b: 'Araç işyerinde', a: 'Tetkikler planlanan gün işyerinizde yapılıyor; çalışan sevk edilmiyor.' },
           { n: 4, b: 'Rapor ve dosya', a: 'Sonuçlar değerlendirilip raporlanıyor ve İSG dosyanıza işleniyor.' },
         ].map((s) => (
           <li class="rounded-2xl bg-gray-50 dark:bg-slate-800/60 ring-1 ring-gray-200 dark:ring-slate-700 p-5">
@@ -277,7 +278,7 @@ const structuredData = [
       {
         [
           {
-            b: 'Aynı gün yüksek sayıda çalışan',
+            b: 'Çok sayıda çalışan, tek planlamada',
             a: 'Tarama iş yerinde yapıldığı için sevk, yol ve bekleme süresi ortadan kalkıyor; çalışan muayene için kurumdan çıkmıyor.',
           },
           {
@@ -285,8 +286,8 @@ const structuredData = [
             a: 'Çalışanlar hat ve vardiya bazında gruplanıyor; üretim planınızı bize verin, sırayı ona göre kuralım.',
           },
           {
-            b: 'Sonuçların dijital teslimi',
-            a: 'Raporlar dijital olarak teslim ediliyor ve İSG dosyanıza işleniyor; bir sonraki periyodik muayene tarihi takvime bağlanıyor.',
+            b: 'Sonuçlar işyeri hekiminize',
+            a: 'Tetkik sonuçları işyeri hekiminize iletilir; işe uygunluk değerlendirmesi ve sonraki periyodik muayene tarihi hekiminizce belirlenir.',
           },
           {
             b: 'Maruziyete göre tetkik',

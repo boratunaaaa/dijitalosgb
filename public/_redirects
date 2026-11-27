@@ -13,3 +13,11 @@
 /blog/periyodik-kontroller-ekipman-listesi/                   /blog/periyodik-kontrol-sureleri/               301
 /blog/ofislerde-is-guvenligi-masa-basi-calisan-tehlikeleri/   /blog/ofis-calisanlari-icin-isg/                301
 /blog/acil-durum-eylem-plani-nasil-hazirlanir-isveren-rehberi/ /blog/acil-durum-eylem-plani-nasil-hazirlanir/  301
+
+# Eski/yanlış hizmet yolları (bolge-sektor verisinde kullanılmıştı) — 2026-11-27
+/hizmetler/is-guvenligi-uzmani/*  /hizmetler/is-guvenligi-uzmanligi/  301
+/hizmetler/isyeri-hekimi/*  /hizmetler/isyeri-hekimligi/  301
+/hizmetler/acil-durum-plani/*  /hizmetler/acil-durum-eylem-plani/  301
+/hizmetler/is-guvenligi-uzmani  /hizmetler/is-guvenligi-uzmanligi/  301
+/hizmetler/isyeri-hekimi  /hizmetler/isyeri-hekimligi/  301
+/hizmetler/acil-durum-plani  /hizmetler/acil-durum-eylem-plani/  301
