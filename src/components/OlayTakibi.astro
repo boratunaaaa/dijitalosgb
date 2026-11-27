@@ -1,19 +1,15 @@
 ---
 /**
- * Dönüşüm olaylarının merkezî tanımı.
+ * Dönüşüm olaylarının merkezî tanımı ve ÇEREZSİZ sayımı (2026-11-27).
  *
- * NEDEN VAR: Satış odaklı bir sitede hangi eylemin dönüşüme gittiğini ölçmek
- * gerekiyor. Ama şu anda sitede ÇALIŞAN BİR ANALİTİK SAĞLAYICI YOK ve KVKK
- * metni "ziyaretçi davranışını izleyen üçüncü taraf analiz kodu yok" diyor.
+ * Olaylar (telefon, WhatsApp, teklif düğmesi, form başlatma/gönderme, OSGB
+ * değerlendirmesi) Dijital OSGB satış panelinin sayaç ucuna gönderilir. Giden
+ * veri: olay adı, sayfa yolu, talep türü ve varsa utm_source. Çerez yazılmaz,
+ * kimlik veya cihaz bilgisi gönderilmez; sunucu yalnız günlük toplamı tutar,
+ * IP saklamaz. Çerez politikası ve KVKK metni bu işleyişi anlatır.
  *
- * Bu yüzden burada VERİ GÖNDERİLMİYOR. Yapılan tek şey, olayların adını ve
- * tetiklendiği yeri tek merkezde toplamak: bir sağlayıcı bağlandığında
- * `window.dataLayer`'a düşen olaylar hazır olacak, sayfa sayfa event kodu
- * aranmayacak. Sağlayıcı yokken hiçbir istek çıkmıyor ve çerez yazılmıyor,
- * yani KVKK metnindeki iddia bozulmuyor.
- *
- * Bir analitik sağlayıcı bağlanırsa: çerez gerektiriyorsa önce çerez
- * politikası ve aydınlatma metni güncellenmeli, gerekiyorsa rıza alınmalı.
+ * Bir analitik sağlayıcı (GA4 vb.) eklenirse: çerez kullanacağı için önce
+ * çerez politikası ve aydınlatma metni güncellenmeli, rıza alınmalı.
  */
 ---
 
@@ -27,10 +23,18 @@
     };
 
     window.dataLayer = window.dataLayer || [];
+    const SAYAC = 'https://dijitalosgb-hub.boratuna84.workers.dev/e';
+    const kaynak = (new URLSearchParams(location.search).get('utm_source') || '').slice(0, 40);
     const bildir = (ad, ayrinti) => {
-      // Sağlayıcı yokken bu yalnız bellekte bir dizi; ağ isteği çıkmaz.
       window.dataLayer.push({ event: ad, ...ayrinti });
+      // Çerezsiz sayaç: yalnız olay adı, yol, talep türü, kaynak.
+      try {
+        const veri = JSON.stringify({ e: ad, p: location.pathname, k: (ayrinti && ayrinti.tur) || '', s: kaynak });
+        if (navigator.sendBeacon) navigator.sendBeacon(SAYAC, new Blob([veri], { type: 'text/plain' }));
+      } catch (_) {}
     };
+    // Sayfalardaki diğer betikler (ör. OSGB değerlendirme aracı) aynı sayacı kullanabilsin.
+    window.dijitalOlay = bildir;
 
     for (const [ad, secici] of Object.entries(OLAYLAR)) {
       document.addEventListener(

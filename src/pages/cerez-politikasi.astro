@@ -2,10 +2,10 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import { site, veriSorumlusu } from '~/data/site';
-const metadata = { title: 'Çerez Politikası', description: 'Dijital OSGB sitesinde çerez kullanılmıyor, üçüncü taraf analiz veya reklam kodu çalıştırılmıyor. Bu sayfada nedenini ve tutulan teknik kayıtları açıklıyoruz.' };
+const metadata = { title: 'Çerez Politikası', description: 'Dijital OSGB sitesinde çerez kullanılmıyor, üçüncü taraf analiz veya reklam kodu çalıştırılmıyor. Yalnız çerezsiz, kişiye bağlanmayan tıklama sayımı yapılıyor.' };
 ---
 <Layout metadata={metadata}>
-  <HeroText title="Çerez Politikası" subtitle="Son güncelleme: 19 Eylül 2026" />
+  <HeroText title="Çerez Politikası" subtitle="Son güncelleme: 27 Kasım 2026" />
   <section class="mx-auto max-w-3xl px-4 sm:px-6 py-10 prose-like">
     <h2>Bu sitede çerez kullanılmıyor</h2>
     <p>
@@ -18,6 +18,16 @@ const metadata = { title: 'Çerez Politikası', description: 'Dijital OSGB sites
       siteye giren bir işverenin, hizmeti değerlendirirken izlenmesi gerekmiyor.
     </p>
 
+    <h2>Çerezsiz tıklama sayımı</h2>
+    <p>
+      Hangi iletişim yolunun kullanıldığını görmek için telefon, WhatsApp ve teklif
+      düğmelerine tıklanması ile teklif formlarının başlatılması/gönderilmesi
+      <strong>sayılır</strong>. Bu sayımda yalnız olay türü (ör. "telefon tıklaması"),
+      sayfa yolu, talep türü ve bağlantıda varsa kampanya kaynağı (utm_source) gönderilir.
+      Çerez yazılmaz, kimlik veya cihaz bilgisi gönderilmez; sayım sunucusunda IP adresi
+      saklanmaz ve yalnız günlük toplamlar tutulur. Bu veriler bir kişiyle eşleştirilemez.
+    </p>
+
     <h2>Zorunlu teknik kayıtlar</h2>
     <p>
       Barındırma altyapısı, saldırı önleme ve hata takibi amacıyla teknik erişim
@@ -27,7 +37,7 @@ const metadata = { title: 'Çerez Politikası', description: 'Dijital OSGB sites
 
     <h2>İleride değişirse</h2>
     <p>
-      Sitede ölçümleme veya çerez kullanımına geçilirse bu sayfa güncellenir ve
+      Sitede çerez kullanan bir ölçüm aracına geçilirse bu sayfa güncellenir ve
       gerekli hâllerde açık rıza alınır.
     </p>
 

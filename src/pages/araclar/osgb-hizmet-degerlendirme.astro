@@ -282,8 +282,7 @@ const alan = 'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-b
       const c = document.querySelector('#degerlendirme-formu input[name="calisan"]');
       if (c && !c.value) c.value = String(calisan);
 
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'osgb_degerlendirme_tamamlandi', eksik: eksik.length });
+      if (window.dijitalOlay) window.dijitalOlay('osgb_degerlendirme_tamamlandi', { tur: eksik.length ? 'eksik-var' : 'eksik-yok' });
       sonuc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   </script>
