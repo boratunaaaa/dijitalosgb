@@ -40,8 +40,33 @@ const satirTemizle = (d: string) => d.replace(/[\r\n]+/g, " ").trim();
 
 interface Env {
   BREVO_API_KEY: string;
+  HUB_LEAD_TOKEN?: string;
   TEKLIF_ALICI?: string;
   TEKLIF_GONDEREN?: string;
+}
+
+
+/**
+ * Talebin KALICI kaydı: Dijital OSGB satış paneli (hub.dijitalosgb.com/api/v1/talep).
+ * E-posta bildirimine EK olarak çalışır; hub'a yazılamazsa talep kaybolmaz (e-posta yine gider), hata günlüğe düşer.
+ * Anahtar: Pages secret HUB_LEAD_TOKEN (değer depoya yazılmaz).
+ */
+async function hubaKaydet(env: { HUB_LEAD_TOKEN?: string }, veri: Record<string, unknown>): Promise<void> {
+  if (!env.HUB_LEAD_TOKEN) {
+    console.error("hub_talep_atlandi: HUB_LEAD_TOKEN yok");
+    return;
+  }
+  try {
+    const r = await fetch("https://hub.dijitalosgb.com/api/v1/talep", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.HUB_LEAD_TOKEN}`, "content-type": "application/json" },
+      body: JSON.stringify(veri),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) console.error("hub_talep_reddetti", r.status);
+  } catch (e) {
+    console.error("hub_talep_hata", String(e));
+  }
 }
 
 const ALANLAR = ["firma", "faaliyet", "calisan", "konum", "iletisim"] as const;
@@ -161,6 +186,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       .filter((a) => veri[a])
       .map((a) => `${a}: ${veri[a]}`)
       .join("\n") + `\nticari ileti izni: ${ticariIzin}`;
+
+  const { talep_turu, kaynak, ...ayrinti } = Object.fromEntries(ISTEGE_BAGLI.filter((k) => veri[k]).map((k) => [k, veri[k]]));
+  await hubaKaydet(env, {
+    talep_turu: talep_turu || "genel-on-degerlendirme",
+    kaynak: kaynak || "",
+    firma: veri.firma,
+    faaliyet: veri.faaliyet,
+    calisan: veri.calisan,
+    konum: veri.konum,
+    iletisim: veri.iletisim,
+    ticari_izin: ticariIzin,
+    ayrinti,
+  });
 
   const yanit = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
