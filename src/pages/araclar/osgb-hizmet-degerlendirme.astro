@@ -1,0 +1,290 @@
+---
+/**
+ * Ücretsiz mevcut OSGB hizmeti değerlendirmesi.
+ *
+ * Hesap TAMAMEN TARAYICIDA yapılır; yanıtlar hiçbir yere gönderilmez.
+ * Ziyaretçi isterse alttaki formu doldurur ve o zaman sonuç özeti
+ * (`degerlendirme_ozeti`) talebe eklenir — bu durum formun üstünde yazılıdır.
+ *
+ * Sayılar yalnız ~/data/mevzuat.ts'ten gelir. Sonuç bir hukuki görüş değil,
+ * kontrol listesi; sayfada bu açıkça söylenir. Hiçbir soru mevcut hizmet
+ * sağlayıcıyı kötülemek için kurulmadı: "bilmiyorum" cevabı eksik değil,
+ * "kontrol edin" olarak raporlanır.
+ */
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import TalepFormu from '~/components/TalepFormu.astro';
+import { site } from '~/data/site';
+import {
+  tehlikeSiniflari,
+  uzmanDakika,
+  hekimDakika,
+  gecerliBelgeSiniflari,
+  riskDegerlendirmeYil,
+  temelEgitim,
+} from '~/data/mevzuat';
+
+const metadata = {
+  title: 'Mevcut OSGB Hizmetinizi Ücretsiz Değerlendirin',
+  description:
+    'Aldığınız iş güvenliği uzmanı ve işyeri hekimi süresi yönetmeliği karşılıyor mu, İSG-KATİP kaydı ve dosyanız eksiksiz mi? ' +
+    'Birkaç soruda görün; yanıtlar cihazınızdan çıkmaz.',
+};
+
+const sayfaUrl = `${site.url}/araclar/osgb-hizmet-degerlendirme/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'OSGB Hizmet Değerlendirme Aracı',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    url: sayfaUrl,
+    description: metadata.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Araçlar', item: `${site.url}/araclar/` },
+      { '@type': 'ListItem', position: 3, name: 'OSGB Hizmet Değerlendirme', item: sayfaUrl },
+    ],
+  },
+];
+
+const veri = { uzmanDakika, hekimDakika, gecerliBelgeSiniflari, riskDegerlendirmeYil, temelEgitim };
+
+// Kontrol soruları. `nasil`: "bilmiyorum" diyene nereden bakacağını söyler.
+const sorular = [
+  {
+    id: 'katip_uzman',
+    s: 'İSG-KATİP\'te iş güvenliği uzmanı görevlendirmesi onaylı görünüyor mu?',
+    eksik: 'Uzman görevlendirmesi İSG-KATİP\'te onaylı değilse, sözleşme olsa bile hizmet alınmış sayılmaz.',
+    nasil: 'e-Devlet ile İSG-KATİP\'e işveren olarak girip işyerinizin sözleşmelerine bakın.',
+  },
+  {
+    id: 'katip_hekim',
+    s: 'İSG-KATİP\'te işyeri hekimi görevlendirmesi onaylı görünüyor mu?',
+    eksik: 'Hekim görevlendirmesi de ayrıca kayıtlı ve onaylı olmalıdır.',
+    nasil: 'Aynı ekranda hekim sözleşmesinin durumunu kontrol edin.',
+  },
+  {
+    id: 'ziyaret',
+    s: 'Uzman ve hekim, sözleşmedeki süreyle orantılı olarak iş yerinize fiilen geliyor mu?',
+    eksik: 'Kayıttaki süre ile fiilen verilen hizmet arasında fark varsa yükümlülük kâğıt üzerinde kalır.',
+    nasil: 'Son üç ayın ziyaret tarihlerini onaylı defterden çıkarın.',
+  },
+  {
+    id: 'defter',
+    s: 'Tespit ve öneriler onaylı deftere yazılıyor mu?',
+    eksik: 'Uzman ve hekimin tespit ve önerileri onaylı deftere yazılır; boş defter, denetimde verilmemiş hizmet gibi okunur.',
+    nasil: 'Onaylı defterdeki son kaydın tarihine bakın.',
+  },
+  {
+    id: 'yillik',
+    s: 'Yıllık çalışma planı ve yıllık değerlendirme raporu hazırlandı mı?',
+    eksik: 'Yıllık çalışma planı ve yıllık değerlendirme raporu, uzman ve hekimin hazırlaması gereken belgelerdendir.',
+    nasil: 'İSG dosyanızda bu yılın planını ve geçen yılın değerlendirme raporunu arayın.',
+  },
+  {
+    id: 'risk',
+    s: 'Risk değerlendirmesi yenileme süresi içinde mi?',
+    eksik: 'Süresi geçmiş risk değerlendirmesi yenilenmelidir; işyerinde değişiklik veya kaza olduysa süre beklenmez.',
+    nasil: 'Risk değerlendirmesi raporunun tarihine bakın.',
+  },
+  {
+    id: 'acil',
+    s: 'Acil durum planı hazır ve tatbikat yapılıyor mu?',
+    eksik: 'Acil durum planı tatbikatla sınanmadıkça kâğıt üzerinde kalır.',
+    nasil: 'Son tatbikat tutanağının tarihine bakın.',
+  },
+  {
+    id: 'egitim',
+    s: 'Çalışanların temel İSG eğitimleri süresinde ve belgeli mi?',
+    eksik: 'Temel eğitim ve yenileme süreleri tehlike sınıfına bağlıdır; belgesi olmayan eğitim verilmemiş sayılır.',
+    nasil: 'Eğitim katılım tutanaklarını ve belgelerini kontrol edin.',
+  },
+  {
+    id: 'muayene',
+    s: 'İşe giriş ve periyodik muayeneler yapılıp rapora bağlanıyor mu?',
+    eksik: 'Muayenesi eksik çalışan için sağlık gözetimi tamamlanmalı; mobil taramayla OSGB değiştirmeden yaptırılabilir.',
+    nasil: 'Çalışan listesini sağlık raporlarının tarihleriyle eşleştirin.',
+  },
+];
+const alan = 'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900';
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+
+  <section class="mx-auto max-w-3xl px-4 pt-10 sm:px-6 md:pt-16">
+    <p class="text-sm font-semibold uppercase tracking-wider text-primary">Ücretsiz araç</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-heading md:text-5xl">Mevcut OSGB hizmetinizi değerlendirin</h1>
+    <p class="mt-4 text-lg text-muted">
+      Sözleşmenizdeki süre yönetmeliği karşılıyor mu, kayıtlarınız eksiksiz mi? Yanıtlarınız yalnız bu
+      tarayıcıda değerlendirilir, hiçbir yere gönderilmez. Sonuç hukuki görüş değil, bir kontrol listesidir.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <form id="degerlendirme" class="flex flex-col gap-6 rounded-2xl p-6 ring-1 ring-gray-200 dark:ring-slate-700 md:p-8">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="d-sinif" class="font-medium">Tehlike sınıfı</label>
+          <select id="d-sinif" name="sinif" class={alan}>
+            {tehlikeSiniflari.map((t) => <option value={t.id}>{t.ad}</option>)}
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="d-calisan" class="font-medium">Çalışan sayısı</label>
+          <input id="d-calisan" name="calisan" type="number" min="1" value="20" required class={alan} />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="d-uzman" class="font-medium">Uzmanın aylık süresi (dakika)</label>
+          <input id="d-uzman" name="uzman" type="number" min="0" placeholder="Bilmiyorsanız boş bırakın" class={alan} />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="d-hekim" class="font-medium">Hekimin aylık süresi (dakika)</label>
+          <input id="d-hekim" name="hekim" type="number" min="0" placeholder="Bilmiyorsanız boş bırakın" class={alan} />
+        </div>
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="d-belge" class="font-medium">Uzmanın belge sınıfı</label>
+          <select id="d-belge" name="belge" class={alan}>
+            <option value="">Bilmiyorum</option>
+            <option>A</option><option>B</option><option>C</option>
+          </select>
+          <p class="text-sm text-muted">Süreler ve belge sınıfı, İSG-KATİP'teki sözleşme kaydında yazar.</p>
+        </div>
+      </div>
+
+      <fieldset class="flex flex-col gap-4">
+        <legend class="mb-2 font-semibold text-heading">Kayıt ve dosya kontrolü</legend>
+        {
+          sorular.map((q) => (
+            <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800/60">
+              <p class="font-medium">{q.s}</p>
+              <div class="mt-2 flex flex-wrap gap-4 text-sm">
+                {[['evet', 'Evet'], ['hayir', 'Hayır'], ['bilmiyorum', 'Bilmiyorum']].map(([v, l]) => (
+                  <label class="flex items-center gap-1.5">
+                    <input type="radio" name={q.id} value={v} checked={v === 'bilmiyorum'} /> {l}
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary w-full sm:w-auto">Sonucu göster</button>
+    </form>
+
+    <div id="sonuc" class="mt-8 hidden" aria-live="polite"></div>
+  </section>
+
+  <section id="uzman-incelemesi" class="mx-auto hidden max-w-3xl px-4 pb-16 sm:px-6">
+    <TalepFormu
+      id="degerlendirme-formu"
+      talepTuru="osgb-degerlendirme"
+      baslik="Sonucu bir uzman incelesin"
+      aciklama="Ücretsiz ve bağlayıcı değil. Bu formu gönderirseniz yukarıdaki sonucun kısa özeti talebinize eklenir; göndermezseniz hiçbir yanıt cihazınızdan çıkmaz."
+      dugme="Ücretsiz uzman incelemesi iste"
+    >
+      <input type="hidden" name="degerlendirme_ozeti" id="ozet-alani" value="" />
+      <input type="hidden" name="sinif" id="sinif-alani" value="" />
+      <input type="hidden" name="mevcut_osgb" value="Var" />
+    </TalepFormu>
+  </section>
+
+  <script define:vars={{ veri, sorular }}>
+    const form = document.getElementById('degerlendirme');
+    const sonuc = document.getElementById('sonuc');
+    const incele = document.getElementById('uzman-incelemesi');
+    const kac = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sinif = form.sinif.value;
+      const calisan = Math.max(1, Math.min(100000, parseInt(form.calisan.value, 10) || 1));
+      const gerekUzman = veri.uzmanDakika[sinif] * calisan;
+      const gerekHekim = veri.hekimDakika[sinif] * calisan;
+
+      const eksik = [];
+      const kontrol = [];
+      const tamam = [];
+
+      const sureKontrol = (ad, girilen, gerek) => {
+        if (girilen === '') {
+          kontrol.push(`${ad} süresi: İSG-KATİP kaydındaki dakikayı en az ${gerek} dakika/ay ile karşılaştırın.`);
+          return 'bilinmiyor';
+        }
+        const d = Number(girilen);
+        if (d < gerek) {
+          eksik.push(`${ad} süresi ayda ${d} dakika; yönetmelikteki en az süre ${gerek} dakika (${gerek - d} dakika eksik).`);
+          return 'eksik';
+        }
+        tamam.push(`${ad} süresi yönetmelikteki en az süreyi (${gerek} dakika/ay) karşılıyor.`);
+        return 'tamam';
+      };
+      const uz = sureKontrol('Uzman', form.uzman.value.trim(), gerekUzman);
+      const hk = sureKontrol('Hekim', form.hekim.value.trim(), gerekHekim);
+
+      const belge = form.belge.value;
+      const gecerli = veri.gecerliBelgeSiniflari[sinif];
+      if (!belge) kontrol.push(`Uzmanın belge sınıfı: bu tehlike sınıfı için ${gecerli.join(', ')} sınıfı olmalı.`);
+      else if (!gecerli.includes(belge)) eksik.push(`${belge} sınıfı belge bu tehlike sınıfı için yeterli değil; ${gecerli.join(' veya ')} sınıfı gerekir.`);
+      else tamam.push(`Uzmanın ${belge} sınıfı belgesi bu tehlike sınıfına uygun.`);
+
+      const ek = {
+        risk: ` (bu sınıfta ${veri.riskDegerlendirmeYil[sinif]} yılda bir)`,
+        egitim: ` (bu sınıfta ${veri.temelEgitim[sinif].yenilemeYil} yılda bir yenilenir)`,
+      };
+      const cevaplar = [];
+      for (const q of sorular) {
+        const c = form[q.id].value;
+        cevaplar.push(`${q.id}=${c}`);
+        if (c === 'hayir') eksik.push(q.eksik + (ek[q.id] || ''));
+        else if (c === 'bilmiyorum') kontrol.push(q.nasil + (ek[q.id] || ''));
+        else tamam.push(q.s.replace(/\?$/, '') + ': evet.');
+      }
+
+      const liste = (baslik, renk, maddeler) =>
+        maddeler.length
+          ? `<h3 class="mt-6 font-semibold ${renk}">${baslik} (${maddeler.length})</h3><ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm">${maddeler.map((m) => `<li>${kac(m)}</li>`).join('')}</ul>`
+          : '';
+
+      const ozetBaslik = eksik.length
+        ? `${eksik.length} başlıkta eksik görünüyor`
+        : kontrol.length
+          ? 'Belirgin eksik yok, kontrol edilecek başlıklar var'
+          : 'Yanıtlarınıza göre temel başlıklar yerinde';
+
+      sonuc.innerHTML = `
+        <div class="rounded-2xl p-6 ring-1 ring-gray-200 dark:ring-slate-700">
+          <h2 class="text-2xl font-bold text-heading">${ozetBaslik}</h2>
+          <p class="mt-2 text-sm text-muted">${calisan} çalışan için yönetmelikteki en az süre: uzman ${gerekUzman} dakika/ay, hekim ${gerekHekim} dakika/ay.</p>
+          ${liste('Eksik', 'text-red-600', eksik)}
+          ${liste('Kontrol edin', 'text-amber-600', kontrol)}
+          ${liste('Yerinde', 'text-green-700', tamam)}
+          <p class="mt-6 text-xs text-muted">Bu sonuç verdiğiniz yanıtlara dayanır; hukuki görüş değildir. Yanıtlarınız gönderilmedi.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="#degerlendirme-formu" class="btn btn-primary">Sonucu bir uzman incelesin</a>
+            <a href="/mobil-saglik-taramasi/#osgb-degistirmeden" class="btn">OSGB'mi değiştirmeden mobil sağlık</a>
+          </div>
+        </div>`;
+      sonuc.classList.remove('hidden');
+      incele.classList.remove('hidden');
+
+      document.getElementById('ozet-alani').value =
+        `sınıf=${sinif} çalışan=${calisan} uzman=${uz} hekim=${hk} belge=${belge || '?'} eksik=${eksik.length} kontrol=${kac(kontrol.length)} | ${cevaplar.join(' ')}`.slice(0, 480);
+      document.getElementById('sinif-alani').value = sinif;
+      const c = document.querySelector('#degerlendirme-formu input[name="calisan"]');
+      if (c && !c.value) c.value = String(calisan);
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'osgb_degerlendirme_tamamlandi', eksik: eksik.length });
+      sonuc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</Layout>

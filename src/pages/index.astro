@@ -18,6 +18,8 @@ import { formSayisi } from '~/data/kutuphane';
 import { mevzuatSayisi } from '~/data/mevzuat-listesi';
 import { sahaTecrubesi, sozlesmeGosterimi } from '~/data/katip-referanslar';
 import { paketler } from '~/data/paketler';
+import MobilUygulama from '~/components/MobilUygulama.astro';
+import { isOrtagi } from '~/data/site';
 
 // Ana sayfada gösterilecek altı hizmet. Tam liste hizmetler sayfasında;
 // burada en sık talep edilen ve satışa dönüşen başlıklar var.
@@ -68,8 +70,12 @@ const sektorGorseli = (dosya?: string) =>
 <Layout metadata={metadata}>
   <Hero
     actions={[
-      { variant: 'primary', text: 'Ücretsiz İSG ön değerlendirmesi al', href: '/teklif-al/' },
-      { text: "WhatsApp'tan uzmanla görüşün", href: `https://wa.me/${site.whatsapp}`, target: '_blank' },
+      { variant: 'primary', text: '2027 İSG teklifi al', href: '/isg-hizmet-teklifi-2027/' },
+      {
+        text: "WhatsApp'tan uzmanla görüşün",
+        href: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Merhaba, dijitalosgb.com ana sayfasından yazıyorum. İSG hizmeti hakkında bilgi almak istiyorum.')}`,
+        target: '_blank',
+      },
     ]}
     image={{
       src: sahaDenetim,
@@ -106,8 +112,54 @@ const sektorGorseli = (dosya?: string) =>
           <dd class="mt-1 font-semibold text-heading">A sınıfı İSG uzmanı</dd>
         </div>
       </dl>
+      <p class="mt-4 text-sm text-muted">
+        Yetki gerektiren saha hizmetleri, Bakanlıkça yetkilendirilmiş çözüm ortağımız {isOrtagi.ad}
+        (yetki belge no {isOrtagi.yetkiBelgeNo}) üzerinden yürütülür.
+      </p>
     </Fragment>
   </Hero>
+
+  {/*
+    Üç satış kapısı (2026-11-27, Aralık yenileme dönemi). Her biri ayrı bir
+    akışa ve ayrı `talep_turu`na gider; hangisinin talep getirdiği e-postadan
+    okunur. Metinler taahhüt değil, sayfaların özeti.
+  */}
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        [
+          {
+            ust: '2027 sözleşmeleri',
+            baslik: 'Yazılı, kalem kalem 2027 teklifi',
+            metin: 'Uzman ve hekim süresi yönetmeliğe göre hesaplanmış, isteğe bağlı kalemleri ayrı yazılmış teklif.',
+            href: '/isg-hizmet-teklifi-2027/',
+            eylem: 'Teklif iste',
+          },
+          {
+            ust: "OSGB'nizi değiştirmeden",
+            baslik: 'Mobil sağlık taraması',
+            metin: 'Tetkikler iş yerinizde; sonuçlar mevcut işyeri hekiminize. Sözleşmeniz olduğu gibi sürer.',
+            href: '/mobil-saglik-taramasi/#osgb-degistirmeden',
+            eylem: 'Tarama teklifi al',
+          },
+          {
+            ust: 'Ücretsiz',
+            baslik: 'Mevcut OSGB hizmetinizi değerlendirin',
+            metin: 'Aldığınız süre ve kayıtlar yönetmeliği karşılıyor mu? Yanıtlar cihazınızdan çıkmaz.',
+            href: '/araclar/osgb-hizmet-degerlendirme/',
+            eylem: 'Değerlendirmeyi başlat',
+          },
+        ].map((k) => (
+          <a href={k.href} class="group flex flex-col rounded-2xl border border-gray-200 p-6 transition hover:border-primary dark:border-slate-700">
+            <span class="text-xs font-semibold uppercase tracking-wider text-primary">{k.ust}</span>
+            <span class="mt-2 text-lg font-bold text-heading">{k.baslik}</span>
+            <span class="mt-2 flex-1 text-sm text-muted">{k.metin}</span>
+            <span class="mt-4 font-semibold text-primary group-hover:underline">{k.eylem} →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
 
   {/*
     Mevzuat şeridi. Bu bilgi hero'daydı ve açılışı hukuki açıklamayla
@@ -488,8 +540,13 @@ const sektorGorseli = (dosya?: string) =>
     ]}
   />
 
+  <MobilUygulama />
+
   <CallToAction
-    actions={[{ variant: 'primary', text: 'Teklif al', href: '/teklif-al/' }]}
+    actions={[
+      { variant: 'primary', text: '2027 teklifi al', href: '/isg-hizmet-teklifi-2027/' },
+      { text: 'Ücretsiz ön değerlendirme', href: '/teklif-al/' },
+    ]}
     title="Size ne düştüğünü birlikte çıkaralım"
     subtitle="Üç bilgi yeterli: ne iş yaptığınız, kaç çalışanınız olduğu ve nerede olduğunuz. Gerisini biz hesaplayıp yazılı gönderiyoruz."
   />

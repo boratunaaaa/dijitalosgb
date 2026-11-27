@@ -49,6 +49,27 @@ export const isOrtagi = {
 } as const;
 
 /**
+ * Mobil uygulama (organic-developers/apps/dijitalosgb-app).
+ *
+ * YALNIZ UYGULAMADA BUGÜN ÇALIŞAN ÖZELLİKLER yazılır. Uygulamada müşteri
+ * girişi, evrak arşivi veya ziyaret kaydı YOK; bunlar burada geçmez.
+ * Mağaza bağlantıları boşken sayfa "mağaza onayı bekleniyor" der ve indirme
+ * düğmesi basılmaz. 2026-11-27 itibarıyla iOS sürümü App Store incelemesinde.
+ */
+export const mobilUygulama = {
+  iosUrl: '',      // App Store onaylanınca doldur
+  androidUrl: '',  // Google Play yayınlanınca doldur
+  ozellikler: [
+    'İSG yükümlülük hesabı: uzman ve hekim için aylık en az süre, belge sınıfı, eğitim süresi',
+    'Eğitim ve risk değerlendirmesi yenileme tarihi hesabı',
+    'İlk yardımcı ve acil durum ekip sayısı hesabı',
+    'Rehber yazıları ve sık sorulan sorular',
+    'Güvenlik levhası PDF kataloğu',
+    'Tek dokunuşla teklif ve iletişim',
+  ],
+} as const;
+
+/**
  * Veri sorumlusu künyesi — KVKK m.10 aydınlatma yükümlülüğü için.
  * Alanlar doldurulmadan aydınlatma metni "eksik" uyarısı gösterir.
  */

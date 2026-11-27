@@ -81,6 +81,8 @@ const alan = 'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-b
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <input id="acilis" name="acilis" type="hidden" value="" />
+      <input name="talep_turu" type="hidden" value="genel-on-degerlendirme" />
+      <input id="kaynak" name="kaynak" type="hidden" value="" />
 
       <label class="flex items-start gap-3 text-sm">
         <input id="ticari-izin" name="ticari_izin" type="checkbox" value="evet" class="mt-1" />
@@ -114,6 +116,17 @@ const alan = 'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-b
     // kontrolü için. Kaydedilmiyor, yalnız gönderimle birlikte gidiyor.
     const acilisAlani = document.getElementById('acilis') as HTMLInputElement | null;
     if (acilisAlani) acilisAlani.value = String(Date.now());
+
+    // Talebin geldiği yol (ve varsa UTM) — çerezsiz kaynak ölçümü.
+    const kaynakAlani = document.getElementById('kaynak') as HTMLInputElement | null;
+    if (kaynakAlani) {
+      const q = new URLSearchParams(location.search);
+      const utm = ['utm_source', 'utm_medium', 'utm_campaign']
+        .map((k) => (q.get(k) ? `${k.slice(4)}=${(q.get(k) || '').slice(0, 40)}` : ''))
+        .filter(Boolean)
+        .join(' ');
+      kaynakAlani.value = `${location.pathname}${q.get('hizmet') ? `?hizmet=${q.get('hizmet')}` : ''}${utm ? ` [${utm}]` : ''}`.slice(0, 200);
+    }
 
     const p = new URLSearchParams(location.search);
     const calisan = p.get('calisan');

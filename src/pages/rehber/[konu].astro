@@ -32,5 +32,11 @@ const structuredData = [{
     columns={1}
     items={r.detay.map((d) => ({ title: d, icon: 'tabler:point' }))}
   />
-  <CallToAction title="Kendi durumumu sorayım" actions={[{ variant: 'primary', text: 'Teklif al', href: '/teklif-al/' }]} />
+  <CallToAction
+    title="Kendi durumumu sorayım"
+    actions={[
+      { variant: 'primary', text: 'Teklif al', href: '/teklif-al/' },
+      { text: 'Mevcut OSGB hizmetimi değerlendir', href: '/araclar/osgb-hizmet-degerlendirme/' },
+    ]}
+  />
 </Layout>

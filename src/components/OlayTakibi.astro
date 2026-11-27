@@ -43,20 +43,21 @@
       );
     }
 
-    const form = document.querySelector('form[action="/api/teklif"]');
-    if (form) {
+    // Sayfada birden çok talep formu olabilir (2027, mobil sağlık, değerlendirme).
+    for (const form of document.querySelectorAll('form[action="/api/teklif"], form#kampanya-form')) {
+      const tur = form.querySelector('[name="talep_turu"]')?.value || form.querySelector('[name="kampanya"]')?.value || '';
       let basladi = false;
       form.addEventListener(
         'input',
         () => {
           if (!basladi) {
             basladi = true;
-            bildir('lead_form_start', { yol: location.pathname });
+            bildir('lead_form_start', { yol: location.pathname, tur });
           }
         },
         { passive: true }
       );
-      form.addEventListener('submit', () => bildir('lead_form_submit', { yol: location.pathname }));
+      form.addEventListener('submit', () => bildir('lead_form_submit', { yol: location.pathname, tur }));
     }
   })();
 </script>

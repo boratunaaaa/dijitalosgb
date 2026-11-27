@@ -1314,8 +1314,26 @@ export const yazilar: BlogYazisi[] = [
         metin:
           "Uzman notu: Hizmet sözleşmesinin imza tarihi ile yükümlülüğün başladığı tarih aynı değildir. Görevlendirme İSG-KATİP üzerinden onaylanana kadar işyeri, kâğıt üzerinde anlaşmış olsa bile hizmet almamış sayılır. Sözleşme imzalandıktan sonra sistemdeki atamanın onaylandığını mutlaka teyit edin.",
       },
+      { tip: "h2", metin: "Kendi kaydınızı kontrol edin" },
+      {
+        tip: "liste",
+        maddeler: [
+          "e-Devlet ile İSG-KATİP'e işveren veya işveren vekili olarak girin.",
+          "Uzman ve hekim için ayrı ayrı onaylı sözleşme olduğunu görün.",
+          "Aylık görevlendirme süresini çalışan sayınıza göre yönetmelikteki en az süreyle karşılaştırın.",
+          "Kayıttaki süreyi, onaylı defterdeki ziyaret tarihleri ve tespitlerle karşılaştırın.",
+        ],
+      },
     ],
     baglantilar: [
+      {
+        metin: "İSG-KATİP atama kontrol rehberi",
+        href: "/rehber/isg-katip-atama-kontrolu/",
+      },
+      {
+        metin: "Ücretsiz OSGB hizmet değerlendirmesi",
+        href: "/araclar/osgb-hizmet-degerlendirme/",
+      },
       {
         metin: "İş güvenliği uzmanlığı",
         href: "/hizmetler/is-guvenligi-uzmanligi/",

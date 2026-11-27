@@ -49,7 +49,21 @@ const ALANLAR = ["firma", "faaliyet", "calisan", "konum", "iletisim"] as const;
 // İsteğe bağlı alanlar: boş gelmeleri formu geçersiz kılmaz ama doluysa
 // e-postaya girer. "ilgi" hizmet ve paket sayfalarından otomatik doluyor;
 // talebin hangi sayfadan geldiğini göstermesi teklifi hızlandırıyor.
-const ISTEGE_BAGLI = ["ilgi"] as const;
+const ISTEGE_BAGLI = [
+  "ilgi",
+  // Satış akışları (2026-11-27): hangi akıştan ve sayfadan geldiği — çerezsiz
+  // dönüşüm ölçümü bu iki alanla yapılıyor.
+  "talep_turu",
+  "kaynak",
+  // 2027 teklif ve OSGB değerlendirme akışları
+  "mevcut_osgb",
+  "sozlesme_bitis",
+  "sinif",
+  "degerlendirme_ozeti",
+  // Mobil sağlık akışı
+  "tetkikler",
+  "tarama_zamani",
+] as const;
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   // Kaynak kontrolü: form yalnız kendi sitemizden gönderilebilsin. Tarayıcı
@@ -133,7 +147,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const ticariIzin = String(form.get("ticari_izin") ?? "") === "evet" ? "EVET" : "hayır";
 
   for (const alan of ISTEGE_BAGLI) {
-    const deger = String(form.get(alan) ?? "").trim();
+    // Onay kutusu grupları (tetkikler) aynı adla birden çok değer taşır.
+    const deger = form
+      .getAll(alan)
+      .map((d) => String(d).trim())
+      .filter(Boolean)
+      .join(", ");
     if (deger) veri[alan] = satirTemizle(deger).slice(0, 500);
   }
 
@@ -154,7 +173,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       sender: { email: gonderen, name: "Dijital OSGB" },
       to: [{ email: alici }],
       replyTo: { email: gonderen },
-      subject: `Yeni teklif talebi — ${veri.firma}`,
+      subject: `${veri.talep_turu ? `[${veri.talep_turu}] ` : ""}Yeni talep — ${veri.firma}`,
       textContent: govde,
     }),
   });

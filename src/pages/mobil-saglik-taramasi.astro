@@ -5,6 +5,7 @@ import Hero from '~/components/widgets/Hero.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { site } from '~/data/site';
+import TalepFormu from '~/components/TalepFormu.astro';
 
 const metadata = {
   title: 'Mobil Sağlık Taraması — İşe Giriş ve Periyodik Muayeneler İşyerinizde',
@@ -31,7 +32,7 @@ const tetkikler = [
   {
     ad: 'Akciğer grafisi',
     ne: 'Dijital göğüs röntgeni',
-    kim: 'Tozlu işlerde çalışanlar; pnömokonyoz taramasında esas tetkiktir.',
+    kim: 'Tozlu işlerde çalışanlar; pnömokonyoz taramasında esas tetkiktir. Akciğer grafisi ayrı yetkili mobil röntgen aracıyla gerçekleştirilir.',
     ikon: 'xray',
   },
   {
@@ -104,7 +105,7 @@ const structuredData = [
   <Hero
     tagline="Mobil sağlık aracı"
     actions={[
-      { variant: 'primary', text: 'Mobil sağlık teklifi al', href: '/teklif-al/?hizmet=mobil-saglik-taramasi' },
+      { variant: 'primary', text: 'Mobil sağlık teklifi al', href: '#tarama-formu' },
       { text: 'Hangi tetkikler gerekli?', href: '#tetkikler' },
     ]}
     image={{ src: mobilSaglikAraci, alt: 'İşyerinde sağlık taraması' }}
@@ -127,15 +128,48 @@ const structuredData = [
         </div>
         <div>
           <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Tetkikler</dt>
-          <dd class="mt-1 font-semibold text-heading">Araçta tamamlanır</dd>
+          <dd class="mt-1 font-semibold text-heading">Yetkili gezici İSG araçlarıyla yerinde tamamlanır</dd>
         </div>
         <div>
-          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Üretim kaybı</dt>
-          <dd class="mt-1 font-semibold text-heading">Yok</dd>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Sevk ve yol</dt>
+          <dd class="mt-1 font-semibold text-heading">Çalışan iş yerinden çıkmaz</dd>
         </div>
       </dl>
     </Fragment>
   </Hero>
+
+  {/*
+    OSGB değiştirmeden tarama. İfade bilerek sınırlı: tetkikler yerinde
+    yapılır, sonuçlar işverenin MEVCUT işyeri hekimine teslim edilir; işe
+    uygunluk kararı ve rapor o hekimin yetkisindedir. "Muayene ve raporu biz
+    veririz" denmez — mevcut hekimin görev alanına girer.
+  */}
+  <section id="osgb-degistirmeden" class="scroll-mt-24 border-t border-gray-200 bg-primary/5 dark:border-slate-800 dark:bg-primary/10">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary">Mevcut OSGB'niz kalabilir</p>
+      <h2 class="mt-2 text-2xl font-bold font-heading text-heading md:text-3xl">OSGB'nizi değiştirmeden mobil sağlık taraması</h2>
+      <p class="mt-3 max-w-3xl text-muted">
+        Sağlık taraması için sözleşmenizi bozmanız gerekmez. Tetkikler iş yerinizde yapılır, sonuçlar
+        mevcut işyeri hekiminize teslim edilir; işe uygunluk değerlendirmesi ve rapor onun görevidir.
+        Hangi tetkiklerin gerektiğini de işyeri hekiminiz belirler.
+      </p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {
+          [
+            ['Sözleşmeniz sürer', 'Mevcut uzman ve hekim görevlendirmeniz olduğu gibi devam eder.'],
+            ['Tetkikler yerinde', 'Odyometri, solunum fonksiyon testi, akciğer grafisi, EKG ve laboratuvar iş yerinizde.'],
+            ['Sonuçlar hekiminize', 'Tetkik sonuçları işyeri hekiminize iletilir. Sağlık verisi özel nitelikli kişisel veridir; ayrıntılı sonuçlar hekimle sınırlı tutulur.'],
+          ].map(([b, a]) => (
+            <li class="rounded-xl bg-white p-5 ring-1 ring-gray-200 dark:bg-slate-900 dark:ring-slate-700">
+              <h3 class="font-semibold text-heading">{b}</h3>
+              <p class="mt-2 text-sm text-muted">{a}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#tarama-formu" class="btn btn-primary mt-6">Tarama teklifi al</a>
+    </div>
+  </section>
 
   <!-- Yükümlülük: neden gerekli -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14 border-t border-gray-200 dark:border-slate-800">
@@ -268,11 +302,51 @@ const structuredData = [
     </ul>
   </section>
 
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <TalepFormu
+      id="tarama-formu"
+      talepTuru="mobil-saglik"
+      baslik="Mobil sağlık taraması teklifi"
+      aciklama="Çalışan sayınızı ve ilgilendiğiniz tetkikleri işaretleyin; tetkik listesini ve tarama gününü birlikte netleştirelim. Mevcut OSGB'niz varsa değiştirmeniz gerekmez."
+      dugme="Tarama teklifi iste"
+    >
+      <fieldset class="flex flex-col gap-2">
+        <legend class="font-medium">İlgilendiğiniz tetkikler <span class="font-normal text-muted">(isteğe bağlı)</span></legend>
+        <div class="grid gap-2 text-sm sm:grid-cols-2">
+          {[...tetkikler.map((t) => t.ad), 'Henüz bilmiyorum, hekimimiz belirleyecek'].map((ad) => (
+            <label class="flex items-center gap-2"><input type="checkbox" name="tetkikler" value={ad} /> {ad}</label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="ms-mevcut" class="font-medium">Mevcut OSGB'niz var mı?</label>
+          <select id="ms-mevcut" name="mevcut_osgb" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900">
+            <option value="">Seçin (isteğe bağlı)</option>
+            <option>Var, değiştirmeyeceğiz</option>
+            <option>Var, 2027 için teklif de istiyoruz</option>
+            <option>Yok</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="ms-zaman" class="font-medium">Ne zaman?</label>
+          <select id="ms-zaman" name="tarama_zamani" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900">
+            <option value="">Seçin (isteğe bağlı)</option>
+            <option>Aralık 2026</option>
+            <option>Ocak 2027</option>
+            <option>Şubat 2027 veya sonrası</option>
+            <option>Esnek</option>
+          </select>
+        </div>
+      </div>
+    </TalepFormu>
+  </section>
+
   <CallToAction
     title="Çalışanlarınızın muayene takvimini çıkaralım"
     subtitle={`Kaç çalışanınız olduğunu ve ne iş yaptığınızı söyleyin; hangi tetkiklerin gerektiğini ve tarama gününü planlayalım. Hizmet bölgemiz: ${site.hizmetIlleri.join(', ')}.`}
     actions={[
-      { variant: 'primary', text: 'Tarama planlat', href: '/teklif-al/' },
+      { variant: 'primary', text: 'Tarama planlat', href: '#tarama-formu' },
       { text: 'Sık sorulan sorular', href: '/sss/' },
     ]}
   />

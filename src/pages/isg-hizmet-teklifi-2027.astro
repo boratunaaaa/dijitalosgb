@@ -1,0 +1,298 @@
+---
+/**
+ * 2027 İSG hizmet teklifi — Aralık sözleşme yenileme dönemi satış sayfası.
+ *
+ * KURALLAR (bu sayfada özellikle):
+ *  - FİYAT YAZILMAZ. Bedel tehlike sınıfı, çalışan sayısı, saha süresi ve
+ *    ölçüm kapsamına göre değişir (bkz. /paketler gerekçesi).
+ *  - Sayılar yalnız ~/data/mevzuat.ts'ten gelir.
+ *  - "Hazırlanıyor" bölümündeki dijital özellikler HİZMET OLARAK SATILMAZ;
+ *    hazır olanlar ve olmayanlar ayrı başlıkta durur.
+ *  - Sözleşme dönemi hakkında genelleme yapılmaz ("herkesin sözleşmesi
+ *    Aralık'ta biter" denmez); koşullu konuşulur.
+ */
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import TalepFormu from '~/components/TalepFormu.astro';
+import MobilUygulama from '~/components/MobilUygulama.astro';
+import { site, isOrtagi } from '~/data/site';
+import { sozlesmeGosterimi } from '~/data/katip-referanslar';
+import { uzmanDakika, hekimDakika, tehlikeSiniflari } from '~/data/mevzuat';
+
+const metadata = {
+  title: '2027 İSG Hizmet Teklifi — Uzman, Hekim ve Mobil Sağlık',
+  description:
+    '2027 için iş güvenliği uzmanı, işyeri hekimi ve mobil sağlık taraması teklifini kalem kalem, yazılı alın. ' +
+    'Yönetmelikteki süreye göre hesap, İSG-KATİP kaydı, İstanbul, Kocaeli ve Tekirdağ.',
+};
+
+const sayfaUrl = `${site.url}/isg-hizmet-teklifi-2027/`;
+const waMesaj = encodeURIComponent(
+  'Merhaba, dijitalosgb.com 2027 teklif sayfasından yazıyorum. İş yerim için 2027 İSG teklifi almak istiyorum.'
+);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: '2027 iş sağlığı ve güvenliği hizmet teklifi',
+    serviceType: 'İş güvenliği uzmanlığı, işyeri hekimliği ve mobil sağlık taraması',
+    url: sayfaUrl,
+    description: metadata.description,
+    areaServed: site.hizmetIlleri.map((i) => ({ '@type': 'AdministrativeArea', name: i })),
+    provider: { '@type': 'Organization', name: site.name, url: site.url },
+  },
+];
+
+const ornekCalisan = 20;
+const kutu = 'rounded-2xl border border-gray-200 p-5 dark:border-slate-700';
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 md:pt-16">
+    <p class="text-sm font-semibold uppercase tracking-wider text-primary">2027 sözleşme dönemi</p>
+    <h1 class="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-heading md:text-5xl">
+      2027 İSG hizmetinizi yazılı ve kalem kalem teklifle planlayın
+    </h1>
+    <p class="mt-4 max-w-3xl text-lg text-muted">
+      Sözleşmeniz yıl sonunda yenileniyorsa ya da ilk kez hizmet alacaksanız: uzman ve hekim süresi,
+      ziyaret düzeni, eğitim ve sağlık gözetimi tek teklifte, yönetmelikteki sürelere göre hesaplanmış
+      olarak gelsin. Teklif ücretsiz ve bağlayıcı değil.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="#talep-formu" class="btn btn-primary">2027 teklifimi iste</a>
+      <a href={`https://wa.me/${site.whatsapp}?text=${waMesaj}`} target="_blank" rel="noopener" class="btn">
+        WhatsApp'tan yazın
+      </a>
+    </div>
+    <dl class="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-gray-200 pt-6 dark:border-slate-700 sm:grid-cols-4">
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Saha hizmeti</dt>
+        <dd class="mt-1 font-semibold text-heading">{isOrtagi.ad} · {isOrtagi.yetkiBelgeNo}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Hizmet bölgesi</dt>
+        <dd class="mt-1 font-semibold text-heading">{site.hizmetIlleri.join(' · ')}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Saha deneyimi</dt>
+        <dd class="mt-1 font-semibold text-heading">{sozlesmeGosterimi} İSG-KATİP sözleşmesi</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Teklif</dt>
+        <dd class="mt-1 font-semibold text-heading">Ücretsiz, yazılı</dd>
+      </div>
+    </dl>
+  </section>
+
+  {/* Teklifin içeriği — taahhüt değil, teklif belgesinde yazılı olacak kalemler. */}
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <h2 class="text-2xl font-bold text-heading md:text-3xl">Teklifte yazılı olarak göreceğiniz kalemler</h2>
+    <p class="mt-3 max-w-3xl text-muted">
+      Tek satırlık "aylık bedel" yerine neyi aldığınızı gösteren bir teklif. Sonradan çıkan başlık olmasın diye
+      isteğe bağlı kalemler ayrı yazılır.
+    </p>
+    <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        [
+          ['İş güvenliği uzmanı', 'Aylık görevlendirme süresi (dakika), belge sınıfı ve ziyaret düzeni.'],
+          ['İşyeri hekimi', 'Aylık görevlendirme süresi, işe giriş ve periyodik muayene düzeni.'],
+          ['Diğer sağlık personeli', 'Çok tehlikeli sınıfta 10 ve üzeri çalışanda gereken süre.'],
+          ['Eğitim', 'Temel eğitim ve yenileme takvimi; uzaktan ve yüz yüze kısımlar ayrı.'],
+          ['Risk değerlendirmesi ve acil durum', 'Yenileme tarihi, acil durum planı ve tatbikat.'],
+          ['İsteğe bağlı kalemler', 'Mobil sağlık tetkikleri, ortam ölçümleri ve periyodik kontroller ayrı fiyatla.'],
+        ].map(([b, a]) => (
+          <div class={kutu}>
+            <h3 class="font-semibold text-heading">{b}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Karşılaştırma yöntemi: sayılar mevzuat.ts'ten. */}
+  <section class="border-y border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <h2 class="text-2xl font-bold text-heading md:text-3xl">Teklifleri aynı ölçüyle karşılaştırın</h2>
+      <p class="mt-3 max-w-3xl text-muted">
+        Yönetmelik, çalışan başına ayda en az ne kadar uzman ve hekim süresi verileceğini tehlike sınıfına göre
+        belirler. Her teklifi bu süreye indirin: aynı fiyata daha az süre veren teklif ucuz değildir.
+      </p>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-gray-300 dark:border-slate-600">
+              <th class="py-2 pr-4 font-semibold text-heading">Tehlike sınıfı</th>
+              <th class="py-2 pr-4 font-semibold text-heading">Uzman (çalışan başına/ay)</th>
+              <th class="py-2 pr-4 font-semibold text-heading">Hekim (çalışan başına/ay)</th>
+              <th class="py-2 font-semibold text-heading">{ornekCalisan} çalışanda uzman + hekim/ay</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              tehlikeSiniflari.map((t) => (
+                <tr class="border-b border-gray-200 dark:border-slate-700">
+                  <td class="py-2 pr-4">{t.ad}</td>
+                  <td class="py-2 pr-4 tabular-nums">{uzmanDakika[t.id]} dk</td>
+                  <td class="py-2 pr-4 tabular-nums">{hekimDakika[t.id]} dk</td>
+                  <td class="py-2 tabular-nums">
+                    {uzmanDakika[t.id] * ornekCalisan} dk + {hekimDakika[t.id] * ornekCalisan} dk
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-muted">
+        Kendi sayınızla hesaplamak için:{' '}
+        <a class="font-semibold text-primary hover:underline" href="/araclar/isg-yukumluluk-hesaplama/">
+          İSG yükümlülük hesaplayıcı →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  {/* Geçiş süreci. Fesih şartı sözleşmeye bağlı olduğu için genelleme yok. */}
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <h2 class="text-2xl font-bold text-heading md:text-3xl">Hizmet sağlayıcı değiştirmek nasıl ilerler</h2>
+    <ol class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          ['Mevcut sözleşmeyi kontrol edin', 'Bitiş tarihi ve fesih için öngörülen bildirim şartı sözleşmenizde yazar. Önce buna bakın.'],
+          ['Yükümlülüğü hesaplayın', 'Tehlike sınıfı ve çalışan sayısına göre aylık en az uzman ve hekim süresi çıkar.'],
+          ['Sözleşme ve İSG-KATİP', 'Yeni görevlendirme İSG-KATİP\'e kaydedilir ve işveren onayıyla geçerlilik kazanır.'],
+          ['Dosya devri', 'Risk değerlendirmesi, eğitim kayıtları ve onaylı defterin eksiksiz devralınması kontrol edilir.'],
+        ].map(([b, a], i) => (
+          <li class="rounded-2xl bg-gray-50 p-5 ring-1 ring-gray-200 dark:bg-slate-800/60 dark:ring-slate-700">
+            <div class="text-2xl font-bold tabular-nums text-primary">{i + 1}</div>
+            <h3 class="mt-1 font-bold text-heading">{b}</h3>
+            <p class="mt-1.5 text-sm text-muted">{a}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {/* Değiştirmek istemeyen ziyaretçi için iki kapı. */}
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+    <div class="grid gap-4 md:grid-cols-2">
+      <a href="/mobil-saglik-taramasi/#osgb-degistirmeden" class="group rounded-2xl border-2 border-primary/30 p-6 transition hover:border-primary">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary">OSGB'nizi değiştirmeden</p>
+        <h3 class="mt-2 text-xl font-bold text-heading">Yalnız mobil sağlık taraması</h3>
+        <p class="mt-2 text-sm text-muted">
+          Mevcut sözleşmeniz sürerken tetkikleri işyerinizde yaptırın; sonuçlar işyeri hekiminize teslim edilir.
+        </p>
+        <span class="mt-3 inline-block font-semibold text-primary group-hover:underline">Tarama teklifi al →</span>
+      </a>
+      <a href="/araclar/osgb-hizmet-degerlendirme/" class="group rounded-2xl border-2 border-primary/30 p-6 transition hover:border-primary">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary">Ücretsiz</p>
+        <h3 class="mt-2 text-xl font-bold text-heading">Mevcut OSGB hizmetinizi değerlendirin</h3>
+        <p class="mt-2 text-sm text-muted">
+          Aldığınız süre yönetmeliği karşılıyor mu, kayıtlar eksiksiz mi? Birkaç soruda görün; yanıtlarınız
+          cihazınızdan çıkmaz.
+        </p>
+        <span class="mt-3 inline-block font-semibold text-primary group-hover:underline">Değerlendirmeyi başlat →</span>
+      </a>
+    </div>
+  </section>
+
+  {/* Dijital takip: BUGÜN çalışan ile HAZIRLANAN ayrı başlıkta. */}
+  <section class="border-y border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <h2 class="text-2xl font-bold text-heading md:text-3xl">Dijital takip: bugün ne var, ne hazırlanıyor</h2>
+      <div class="mt-7 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl bg-white p-6 ring-1 ring-gray-200 dark:bg-slate-900 dark:ring-slate-700">
+          <h3 class="font-semibold text-heading">Bugün kullanılabilir</h3>
+          <ul class="mt-3 space-y-2 text-sm text-muted">
+            <li>✓ Yükümlülük, eğitim ve risk değerlendirmesi yenileme tarihi, ilk yardımcı ve acil durum ekibi hesaplayıcıları</li>
+            <li>✓ Ücretsiz form şablonları ve güvenlik levhası PDF kütüphanesi</li>
+            <li>✓ Mevzuat dizini ve uygulama rehberleri</li>
+            <li>✓ Teklifin ve kapsamın yazılı verilmesi</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white p-6 ring-1 ring-gray-200 dark:bg-slate-900 dark:ring-slate-700">
+          <h3 class="font-semibold text-heading">Hazırlanıyor <span class="font-normal text-muted">(henüz hizmet olarak sunulmuyor)</span></h3>
+          <ul class="mt-3 space-y-2 text-sm text-muted">
+            <li>• Firma bazlı evrak arşivi</li>
+            <li>• Ziyaret ve eğitim takvimi, süre hatırlatmaları</li>
+            <li>• Aylık faaliyet özeti</li>
+          </ul>
+          <p class="mt-3 text-xs text-muted">Bu başlıklar teklifte taahhüt olarak yer almaz; kullanıma açıldığında duyurulur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MobilUygulama />
+
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <TalepFormu
+      talepTuru="2027-teklif"
+      baslik="2027 teklifinizi isteyin"
+      aciklama="Beş bilgi yeterli. Tehlike sınıfınızı bilmiyorsanız boş bırakın; faaliyetinize göre NACE kodundan biz çıkaralım."
+      dugme="2027 teklifimi iste"
+    >
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="t27-mevcut" class="font-medium">Şu an hizmet aldığınız bir OSGB var mı?</label>
+          <select id="t27-mevcut" name="mevcut_osgb" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900">
+            <option value="">Seçin (isteğe bağlı)</option>
+            <option>Var</option>
+            <option>Yok, ilk kez alacağız</option>
+            <option>Kendi bünyemizde uzman/hekim var</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="t27-bitis" class="font-medium">Mevcut sözleşmeniz ne zaman bitiyor?</label>
+          <select id="t27-bitis" name="sozlesme_bitis" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900">
+            <option value="">Seçin (isteğe bağlı)</option>
+            <option>Aralık 2026</option>
+            <option>Ocak–Mart 2027</option>
+            <option>Daha sonra</option>
+            <option>Bilmiyorum</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="t27-sinif" class="font-medium">Tehlike sınıfı</label>
+          <select id="t27-sinif" name="sinif" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900">
+            <option value="">Bilmiyorum</option>
+            {tehlikeSiniflari.map((t) => <option value={t.id}>{t.ad}</option>)}
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="t27-ilgi" class="font-medium">Ek ilgi <span class="font-normal text-muted">(isteğe bağlı)</span></label>
+          <input id="t27-ilgi" name="ilgi" type="text" placeholder="örn. mobil sağlık, ölçümler" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900" />
+        </div>
+      </div>
+    </TalepFormu>
+  </section>
+
+  <FAQs
+    schema
+    title="2027 teklifi hakkında"
+    items={[
+      {
+        title: 'Teklif almak ücretli mi, bağlayıcı mı?',
+        description: 'Hayır. Teklif ücretsizdir ve sizi sözleşmeye bağlamaz. Kapsam ve bedel yazılı olarak iletilir.',
+      },
+      {
+        title: 'Sitede neden fiyat yazmıyor?',
+        description:
+          'Bedel tehlike sınıfına, çalışan sayısına, saha süresine ve ölçüm kapsamına göre değişir. Tek bir rakam ya yanlış olur ya da sonradan değişen bir taahhüde dönüşür; bu yüzden fiyat iş yerinize göre hesaplanıp yazılı verilir.',
+      },
+      {
+        title: 'Saha hizmetini kim veriyor?',
+        description: `İş güvenliği uzmanı ve işyeri hekimi görevlendirmesi gibi yetki gerektiren saha hizmetleri, Bakanlıkça yetkilendirilmiş çözüm ortağımız ${isOrtagi.ad} (yetki belge no ${isOrtagi.yetkiBelgeNo}) üzerinden yürütülür. ${site.name} bir OSGB değildir; eğitim, danışmanlık ve dokümantasyonu yönetir.`,
+      },
+      {
+        title: 'Başka ildeki şubelerimiz için de teklif alabilir miyiz?',
+        description: `Saha hizmeti ${site.hizmetIlleri.join(', ')} illerinde verilir. İSG eğitiminde il sınırı yoktur; diğer illerdeki çalışanlar için eğitim planlanabilir.`,
+      },
+    ]}
+  />
+</Layout>

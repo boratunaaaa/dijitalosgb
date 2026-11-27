@@ -16,6 +16,24 @@ export type Rehber = {
 
 export const rehberler: Rehber[] = [
   {
+    slug: "isg-katip-atama-kontrolu",
+    soru: "İSG-KATİP'te uzman ve hekim atamamı nasıl kontrol ederim?",
+    ozet: "e-Devlet ile İSG-KATİP'e işveren olarak girip işyerinizin sözleşmelerine bakın: kim görevli, aylık kaç dakika, sözleşme onaylı mı.",
+    cevap:
+      "İSG-KATİP'e (isgkatip.csgb.gov.tr) e-Devlet ile işveren ya da işveren vekili olarak girin. " +
+      "İşyerinizin SGK sicil numarasına bağlı sözleşmelerde görevli iş güvenliği uzmanını, işyeri hekimini, " +
+      "varsa diğer sağlık personelini, aylık görevlendirme süresini ve sözleşmenin durumunu görürsünüz. " +
+      "Kâğıt üzerinde imzalanmış ama sistemde onaylı görünmeyen bir görevlendirme, yükümlülüğü karşılamaz.",
+    detay: [
+      "Uzman ve hekim için ayrı ayrı onaylı bir sözleşme olmalı; biri eksikse yükümlülük yarım kalır.",
+      "Aylık süre, çalışan sayınız ve tehlike sınıfınıza göre yönetmelikteki en az süreyi karşılamalı.",
+      "Uzmanın belge sınıfı tehlike sınıfınıza uygun olmalı: çok tehlikelide A, tehlikelide A veya B, az tehlikelide A, B veya C.",
+      "Çalışan sayınız arttıysa görevlendirme süresinin buna göre güncellenip güncellenmediğine bakın.",
+      "Birden fazla işyeriniz varsa her SGK sicil numarası için ayrı görevlendirme gerekir.",
+      "Kayıttaki süre ile fiilen verilen hizmeti karşılaştırın: ziyaret tarihleri ve tespitler onaylı defterde görünür.",
+    ],
+  },
+  {
     slug: "osgb-zorunlu-mu",
     soru: "OSGB hizmeti almak zorunlu mu?",
     ozet: "Zorunlu olan OSGB değil, iş güvenliği uzmanı ve işyeri hekimi görevlendirmektir. Bunu kendi bünyesinde yapamayan işyerleri hizmeti OSGB'den alır.",
