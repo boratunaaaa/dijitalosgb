@@ -187,10 +187,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       .map((a) => `${a}: ${veri[a]}`)
       .join("\n") + `\nticari ileti izni: ${ticariIzin}`;
 
-  const { talep_turu, kaynak, ...ayrinti } = Object.fromEntries(ISTEGE_BAGLI.filter((k) => veri[k]).map((k) => [k, veri[k]]));
+  const { talep_turu: hubTalepTuru, kaynak: hubKaynak, ...ayrinti } = Object.fromEntries(ISTEGE_BAGLI.filter((k) => veri[k]).map((k) => [k, veri[k]]));
   await hubaKaydet(env, {
-    talep_turu: talep_turu || "genel-on-degerlendirme",
-    kaynak: kaynak || "",
+    talep_turu: hubTalepTuru || "genel-on-degerlendirme",
+    kaynak: hubKaynak || "",
     firma: veri.firma,
     faaliyet: veri.faaliyet,
     calisan: veri.calisan,
