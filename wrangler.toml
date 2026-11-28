@@ -7,3 +7,11 @@ compatibility_date = "2026-09-19"
 # yalnız `dist/` yüklemesini garanti ediyor.
 pages_build_output_dir = "dist"
 
+
+# Talep kalıcı kuyruğu (2026-11-28): Hub'ın EU D1 veritabanına DOĞRUDAN bağlama.
+# Hub Worker'a HTTP ile ulaşılamadığında ve/veya Brevo hata verdiğinde talep buraya yazılır;
+# Hub'ın zamanlanmış görevi (*/5) eksik kanalı tamamlar. Fonksiyonlar yalnız talep_kuyrugu tablosuna INSERT yapar.
+[[d1_databases]]
+binding = "TALEP_KUYRUGU"
+database_name = "marketing-hub-db"
+database_id = "ce2b25a5-c9e3-47e3-b6b3-029c6580b045"
