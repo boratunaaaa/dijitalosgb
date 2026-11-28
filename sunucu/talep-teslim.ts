@@ -4,7 +4,7 @@
  * Üç bağımsız yol:
  *   1. Hub kalıcı kaydı  — https://hub.dijitalosgb.com/api/v1/talep (HUB_LEAD_TOKEN)
  *   2. E-posta bildirimi — Brevo → info@
- *   3. Kalıcı kuyruk     — TALEP_KUYRUGU (Hub'ın EU D1 veritabanına DOĞRUDAN bağlama; Hub Worker'dan bağımsız)
+ *   3. Kalıcı kuyruk     — TALEP_KUYRUGU (ayrı, tek tablolu EU D1; Hub Worker'dan bağımsız yol, CRM'e erişim yok)
  * 1 veya 2 başarısızsa talep 3'e yazılır; Hub'ın zamanlanmış görevi (her 5 dk) eksik kanalı tamamlar.
  * Hub kaydı `talep_uid` ile idempotenttir: aynı talep iki kez kaydedilmez.
  *
@@ -12,7 +12,7 @@
  * AÇIK HATA (503) döner ve tekrar-gönderim engeli YAZILMAZ — ziyaretçi hemen yeniden deneyebilir.
  * (2026-11-28, Codex denetimi P0-2: eski kodda engel teslimden önce yazılıyor, iki kanal hatasında talep düşüyordu.)
  *
- * Kuyruğa yazılan veri, Hub'da zaten tutulan talep verisiyle aynıdır ve aynı EU D1'de durur; yeni bir veri yeri açılmaz.
+ * Kuyruğa yazılan veri, Hub'da zaten tutulan talep verisiyle aynıdır ve yine EU yargı alanındaki D1'de durur.
  * Tamamlanan kuyruk satırının içeriği silinir (yalnız kimlik/durum kalır).
  */
 

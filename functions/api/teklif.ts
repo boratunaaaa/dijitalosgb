@@ -8,7 +8,7 @@
  * Neden Brevo: e-posta altyapısı zaten Brevo'da ve teslimatı doğrulanmış.
  *
  * Secret'lar: BREVO_API_KEY ve HUB_LEAD_TOKEN (Pages → Variables and secrets, depoya ASLA yazılmaz).
- * Bağlama: TALEP_KUYRUGU (wrangler.toml, Hub'ın EU D1'i). Teslim kuralı: sunucu/talep-teslim.ts.
+ * Bağlama: TALEP_KUYRUGU (wrangler.toml, ayrı EU kuyruk D1'i; CRM'e erişim yok). Teslim kuralı: sunucu/talep-teslim.ts.
  *
  * Gönderici ve alıcı adresleri buraya sabit yazıldı. İkisi de gizli bilgi
  * değil (biri zaten sitenin künyesinde, diğeri kurumsal kutu) ve ortam
