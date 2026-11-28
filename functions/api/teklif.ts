@@ -18,7 +18,7 @@
  * değişken kalınca o çakışma ortadan kalkıyor.
  * Gerekirse yine de ortam değişkeniyle ezilebilirler.
  */
-import { talebiTeslimEt, TekrarEngeli, type TeslimEnv } from "../../sunucu/talep-teslim";
+import { gonderimKimligi, talebiTeslimEt, TekrarEngeli, type TeslimEnv } from "../../sunucu/talep-teslim";
 
 const VARSAYILAN_GONDEREN = "teklif@dijitalosgb.com";
 
@@ -150,20 +150,21 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       .join("\n") + `\nticari ileti izni: ${ticariIzin}`;
 
   const { talep_turu: hubTalepTuru, kaynak: hubKaynak, ...ayrinti } = Object.fromEntries(ISTEGE_BAGLI.filter((k) => veri[k]).map((k) => [k, veri[k]]));
+  const hubVeri = {
+    talep_turu: hubTalepTuru || "genel-on-degerlendirme",
+    kaynak: hubKaynak || "",
+    firma: veri.firma,
+    faaliyet: veri.faaliyet,
+    calisan: veri.calisan,
+    konum: veri.konum,
+    iletisim: veri.iletisim,
+    ticari_izin: ticariIzin,
+    ayrinti,
+  };
   const sonuc = await talebiTeslimEt(
     env,
-    crypto.randomUUID(),
-    {
-      talep_turu: hubTalepTuru || "genel-on-degerlendirme",
-      kaynak: hubKaynak || "",
-      firma: veri.firma,
-      faaliyet: veri.faaliyet,
-      calisan: veri.calisan,
-      konum: veri.konum,
-      iletisim: veri.iletisim,
-      ticari_izin: ticariIzin,
-      ayrinti,
-    },
+    await gonderimKimligi(String(form.get("acilis") ?? ""), hubVeri),
+    hubVeri,
     {
       gonderen,
       gonderenAdi: "Dijital OSGB",

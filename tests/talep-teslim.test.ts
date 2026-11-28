@@ -1,7 +1,11 @@
 // Teslim kuralı testleri: node --test tests/talep-teslim.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { talebiTeslimEt, TekrarEngeli } from "../sunucu/talep-teslim.ts";
+import {
+  gonderimKimligi,
+  talebiTeslimEt,
+  TekrarEngeli,
+} from "../sunucu/talep-teslim.ts";
 
 type Cevap = number | "ag-hatasi";
 
@@ -143,4 +147,43 @@ test("tekrar engeli yalnız kabulden sonra devrede; başarısız ilk denemeden s
   t.kabulEdildi("a", 1000);
   assert.equal(t.yakinZamandaKabulEdildi("a", 5000), true);
   assert.equal(t.yakinZamandaKabulEdildi("a", 40_000), false);
+});
+
+test("kararlı kimlik: aynı form açılışı + aynı içerik → aynı; içerik değişirse farklı", async () => {
+  const v = {
+    firma: "A A.Ş.",
+    calisan: "12",
+    ayrinti: { tetkikler: "Odyometri", tarama_zamani: "Aralık" },
+  };
+  const a = await gonderimKimligi("1764310000000", v);
+  assert.match(a, /^[0-9a-f]{64}$/);
+  assert.equal(
+    a,
+    await gonderimKimligi("1764310000000", {
+      ayrinti: { tarama_zamani: "Aralık", tetkikler: "Odyometri" },
+      calisan: "12",
+      firma: "A A.Ş.",
+    }),
+    "anahtar sırası önemsiz",
+  );
+  assert.notEqual(
+    a,
+    await gonderimKimligi("1764310000000", { ...v, calisan: "40" }),
+    "çalışan sayısı değişti",
+  );
+  assert.notEqual(
+    a,
+    await gonderimKimligi("1764310000000", {
+      ...v,
+      ayrinti: { ...v.ayrinti, tetkikler: "Odyometri, Görme" },
+    }),
+    "iç içe ayrıntı değişti",
+  );
+  assert.notEqual(
+    a,
+    await gonderimKimligi("1764310999999", v),
+    "başka form açılışı",
+  );
+  const r1 = await gonderimKimligi("", v);
+  assert.notEqual(r1, await gonderimKimligi("", v), "açılış yoksa rastgele");
 });

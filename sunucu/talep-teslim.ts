@@ -133,6 +133,42 @@ async function kuyrugaYaz(
   }
 }
 
+/**
+ * KARARLI gönderim kimliği: formun açılış anı (sayfa yüklenince yazılan `acilis`) + talep içeriğinin karması.
+ * Aynı sayfadan çift tıklama / yeniden gönderim AYNI kimliği taşır → Hub'da atomik olarak tek kayıt.
+ * İçerik değişirse (çalışan sayısı, konum, tetkik…) kimlik de değişir → ayrı talep olarak kaydedilir, yutulmaz.
+ * `acilis` yoksa (JS kapalı, kampanya formu) rastgele kimlik: çift kayıt olabilir ama talep asla kaybolmaz.
+ */
+/** Anahtarları her düzeyde sıralı JSON (iç içe `ayrinti` dahil): aynı içerik → aynı metin. */
+export function siraliJson(d: unknown): string {
+  if (Array.isArray(d)) return `[${d.map(siraliJson).join(",")}]`;
+  if (d && typeof d === "object")
+    return `{${Object.keys(d as Record<string, unknown>)
+      .sort()
+      .filter((k) => (d as Record<string, unknown>)[k] !== undefined)
+      .map(
+        (k) =>
+          `${JSON.stringify(k)}:${siraliJson((d as Record<string, unknown>)[k])}`,
+      )
+      .join(",")}}`;
+  return JSON.stringify(d ?? null);
+}
+
+export async function gonderimKimligi(
+  acilis: string,
+  icerik: Record<string, unknown>,
+): Promise<string> {
+  if (!/^\d{12,14}$/.test(acilis)) return crypto.randomUUID();
+  const sirali = siraliJson(icerik);
+  const ozet = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`${acilis}|${sirali}`),
+  );
+  return [...new Uint8Array(ozet)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 /** Talebi üç yoldan teslim etmeye çalışır. `uid` her form gönderiminde yeni üretilir. */
 export async function talebiTeslimEt(
   env: TeslimEnv,
