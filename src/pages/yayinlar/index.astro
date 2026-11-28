@@ -1,0 +1,44 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { TUR_ADI, yayindakiler } from '~/data/yayinlar';
+
+// Yayında belge yokken sayfa dizine alınmaz, menüde görünmez ve site haritasına girmez (astro.config.ts).
+const bos = yayindakiler.length === 0;
+const metadata = {
+  title: 'Kurumsal yayınlar — hizmet katalogları ve işveren rehberleri',
+  description: 'Dijital OSGB hizmet katalogları ve işverenler için İSG rehberleri. PDF olarak indirin.',
+  robots: bos ? { index: false, follow: true } : undefined,
+};
+const gruplar = (Object.keys(TUR_ADI) as (keyof typeof TUR_ADI)[])
+  .map((t) => ({ t, liste: yayindakiler.filter((y) => y.tur === t) }))
+  .filter((g) => g.liste.length);
+---
+
+<Layout metadata={metadata}>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+    <h1 class="text-3xl md:text-4xl font-bold font-heading text-heading tracking-tight mb-4">Kurumsal yayınlar</h1>
+    {
+      bos ? (
+        <p class="text-lg text-muted max-w-3xl">
+          Hizmet kataloglarımız ve işveren rehberlerimiz hazırlanıyor. Bu arada
+          <a href="/isg-kutuphanesi/" class="underline">İSG kütüphanesindeki</a> ücretsiz form ve levhalara göz atabilir ya da
+          <a href="/teklif-al/" class="underline">yazılı teklif isteyebilirsiniz</a>.
+        </p>
+      ) : (
+        gruplar.map((g) => (
+          <div class="mt-8">
+            <h2 class="text-xl font-bold text-heading">{TUR_ADI[g.t]}</h2>
+            <ul class="mt-4 grid gap-4 md:grid-cols-2">
+              {g.liste.map((y) => (
+                <li class="rounded-xl border border-gray-200 dark:border-slate-700 p-5">
+                  <a href={`/yayinlar/${y.slug}/`} class="font-semibold text-heading hover:underline">{y.baslik}</a>
+                  <p class="mt-2 text-sm text-muted">{y.ozet}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      )
+    }
+  </section>
+</Layout>

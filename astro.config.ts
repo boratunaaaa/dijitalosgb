@@ -6,6 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 
 import sitemap from '@astrojs/sitemap';
+import { yayindakiler } from './src/data/yayinlar';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
@@ -100,7 +101,7 @@ export default defineConfig({
     sitemap({
       // noindex sayfalar sitemap'e girmemeli: Google'a "bunu dizine al" deyip
       // sayfada "alma" demek çelişkili sinyal.
-      filter: (sayfa) => !sayfa.includes('/tesekkurler'),
+      filter: (sayfa) => !sayfa.includes('/tesekkurler') && (yayindakiler.length > 0 || !sayfa.includes('/yayinlar/')),
     }),
     mdx(),
     icon({

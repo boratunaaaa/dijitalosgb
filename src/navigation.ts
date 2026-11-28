@@ -1,3 +1,4 @@
+import { yayindakiler } from './data/yayinlar';
 import { getPermalink } from './utils/permalinks';
 import { ilceler } from './data/ilceler';
 import { hizmetler } from './data/hizmetler';
@@ -75,6 +76,8 @@ export const headerData = {
         { text: 'OSGB hizmet değerlendirmesi', href: getPermalink('/araclar/osgb-hizmet-degerlendirme') },
         { text: 'İSG-KATİP kaydımı kontrol', href: getPermalink('/rehber/isg-katip-atama-kontrolu') },
         { text: 'İSG kütüphanesi', href: getPermalink('/isg-kutuphanesi') },
+        // Kurumsal yayınlar yalnız yayında belge varken menüde (src/data/yayinlar.ts).
+        ...(yayindakiler.length ? [{ text: 'Katalog ve işveren rehberleri', href: getPermalink('/yayinlar') }] : []),
         { text: 'Hesaplama araçları', href: getPermalink('/araclar') },
         { text: 'Form şablonları (PDF)', href: getPermalink('/isg-kutuphanesi/formlar') },
         { text: 'Güvenlik levhaları (PDF)', href: getPermalink('/isg-kutuphanesi/levhalar') },
