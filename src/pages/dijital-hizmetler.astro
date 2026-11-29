@@ -1,0 +1,75 @@
+---
+/**
+ * Müşterilere sunulan dijital hizmetler. KURAL: yalnız BUGÜN çalışan özellik yazılır
+ * (musteri.dijitalosgb.com — ~/ClaudeWork/dijitalosgb-panel; araçlar ve uygulama bu sitede).
+ * Panel KVKK uygunluğu tamamlanana kadar pilot modda: müşteri hesabı açılmıyor; metin bunu açıkça söyler.
+ */
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { site } from '~/data/site';
+
+const metadata = {
+  title: 'Dijital hizmetler: müşteri paneli ve İSG takip araçları',
+  description:
+    'Dijital OSGB müşteri paneli: İSG evrak arşivi, geçerlilik süresi hatırlatmaları, görevlendirme süresi kontrolü, ziyaret ve eğitim kayıtları, aylık faaliyet raporu.',
+};
+
+const panel = [
+  ['İSG evrak arşivi', 'İşyeri evrakları (risk değerlendirmesi, acil durum planı, eğitim ve çalışma planı, periyodik kontrol raporları) ve çalışan evrakları tek yerde; her evrakın kontrol durumu ve ret gerekçesi görünür.'],
+  ['Geçerlilik süresi hatırlatmaları', 'Süresi olan evrak için bitişten 30 gün ve 7 gün önce ve bittiği gün e-posta.'],
+  ['Görevlendirme süresi kontrolü', 'Tehlike sınıfı ve çalışan sayısına göre iş güvenliği uzmanı ve işyeri hekimi için yönetmelikteki asgari aylık süre ile görevlendirilen süre karşılaştırılır; uzman belge sınıfı uyumu kontrol edilir.'],
+  ['Ziyaret kayıtları', 'Uzman ve hekim ziyaretlerinin tarih, süre ve tespit/öneri özeti (onaylı defterin yerine geçmez).'],
+  ['Eğitim takvimi', 'Planlanan ve verilen eğitimler, katılımcı sayısı; gecikenler ayrıca işaretlenir.'],
+  ['Aylık faaliyet raporu', 'Görevlendirme, ziyaret, eğitim ve evrak durumunun aylık özeti; tarayıcıdan yazdırılabilir.'],
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: metadata.title,
+  url: `${site.url}/dijital-hizmetler/`,
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+  <HeroText
+    title="Dijital hizmetler"
+    subtitle="İSG süreçlerinizi takip edebilmeniz için kullandığımız dijital araçlar. Burada yalnız bugün çalışan özellikler yer alır."
+  />
+
+  <Content title="Müşteri paneli">
+    <Fragment slot="content">
+      <ul class="space-y-3">
+        {panel.map(([b, d]) => (
+          <li><strong>{b}.</strong> {d}</li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm text-muted">
+        Panel şu an pilot aşamasındadır ve kişisel verilerin korunması değerlendirmesi tamamlandıktan sonra sözleşmeli
+        müşterilerimize hesap açılarak sunulacaktır. Sağlık raporları panele yüklenmez. Resmî kayıtlar İSG-KATİP ve
+        onaylı defterdir; panel takip kolaylığı sağlar. Saha hizmetleri Bakanlık tarafından yetkilendirilmiş çözüm
+        ortağımız aracılığıyla verilir.
+      </p>
+      <p class="mt-3"><a class="font-semibold underline" href="https://musteri.dijitalosgb.com/giris" rel="noopener">Müşteri paneli girişi →</a></p>
+    </Fragment>
+  </Content>
+
+  <Content title="Herkese açık araçlar">
+    <Fragment slot="content">
+      <ul class="space-y-2">
+        <li><a class="underline" href="/araclar/">Hesaplama araçları</a>: uzman ve hekim asgari süresi, eğitim ve yenileme süreleri, ekip sayıları.</li>
+        <li><a class="underline" href="/araclar/isg-denetim-testi/">Denetim hazırlık testi</a> ve <a class="underline" href="/araclar/osgb-hizmet-degerlendirme/">OSGB hizmet değerlendirmesi</a>.</li>
+        <li><a class="underline" href="/isg-kutuphanesi/formlar/">Form şablonları</a> ve <a class="underline" href="/isg-kutuphanesi/levhalar/">güvenlik levhaları</a> (PDF).</li>
+      </ul>
+    </Fragment>
+  </Content>
+
+  <CallToAction
+    title="İSG hizmeti ve panel için görüşelim"
+    subtitle="İşyerinizin tehlike sınıfı ve çalışan sayısına göre hizmet kapsamını birlikte çıkaralım."
+    actions={[{ variant: 'primary', text: 'Ücretsiz ön değerlendirme', href: '/teklif-al/' }]}
+  />
+</Layout>

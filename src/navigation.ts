@@ -53,6 +53,7 @@ export const headerData = {
         { text: 'Mobil sağlık taraması', href: getPermalink('/mobil-saglik-taramasi') },
         { text: '2027 hizmet teklifi', href: getPermalink('/isg-hizmet-teklifi-2027') },
         { text: 'Hazır paketler', href: getPermalink('/paketler') },
+        { text: 'Dijital hizmetler ve müşteri paneli', href: getPermalink('/dijital-hizmetler') },
         { text: 'Tüm hizmetler →', href: getPermalink('/hizmetler') },
       ],
     },
@@ -90,6 +91,7 @@ export const headerData = {
       links: [
         { text: 'Hakkımızda', href: getPermalink('/hakkimizda') },
         { text: 'Referanslar', href: getPermalink('/referanslar') },
+        { text: 'Müşteri paneli girişi', href: 'https://musteri.dijitalosgb.com/giris' },
       ],
     },
     { text: 'İletişim', href: getPermalink('/iletisim') },
@@ -106,6 +108,7 @@ export const footerData = {
         { text: 'Mobil sağlık taraması', href: getPermalink('/mobil-saglik-taramasi') },
         { text: '2027 hizmet teklifi', href: getPermalink('/isg-hizmet-teklifi-2027') },
         { text: 'İSG eğitimleri', href: getPermalink('/isg-egitimi') },
+        { text: 'Dijital hizmetler', href: getPermalink('/dijital-hizmetler') },
         { text: 'Tüm hizmetler', href: getPermalink('/hizmetler') },
       ],
     },
@@ -138,6 +141,7 @@ export const footerData = {
       links: [
         { text: 'Hakkımızda', href: getPermalink('/hakkimizda') },
         { text: 'Referanslar', href: getPermalink('/referanslar') },
+        { text: 'Müşteri paneli girişi', href: 'https://musteri.dijitalosgb.com/giris' },
         { text: 'İletişim', href: getPermalink('/iletisim') },
         { text: 'Hizmet bölgeleri', href: getPermalink('/osgb-hizmeti') },
         { text: 'KVKK Aydınlatma Metni', href: getPermalink('/kvkk') },
