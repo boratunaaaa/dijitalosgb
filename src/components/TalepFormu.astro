@@ -12,7 +12,7 @@
  * Ek alanlar `slot` ile verilir; API yalnız bilinen isteğe bağlı alanları
  * kabul eder (functions/api/teklif.ts → ISTEGE_BAGLI).
  */
-import { site, isOrtagi } from '~/data/site';
+import { site } from '~/data/site';
 import { ilceler } from '~/data/ilceler';
 
 export interface Props {
@@ -83,7 +83,7 @@ const alan =
     <p class="text-sm text-muted">
       Formu göndererek <a href="/kvkk/" class="underline">KVKK Aydınlatma Metni</a>'ni okuduğunuzu kabul
       edersiniz. Bilgileriniz yalnız talebinizi yanıtlamak için kullanılır. Yetki gerektiren saha
-      hizmetleri Bakanlıkça yetkilendirilmiş çözüm ortağımız {isOrtagi.ad} (yetki belge no {isOrtagi.yetkiBelgeNo}) üzerinden yürütülür;
+      hizmetleri Bakanlık tarafından yetkilendirilmiş çözüm ortağımız aracılığıyla yürütülür (<a href="/hakkimizda/#kunye" class="underline">künye</a>);
       {site.name} bir OSGB değildir.
     </p>
   </form>

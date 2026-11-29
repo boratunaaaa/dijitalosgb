@@ -32,9 +32,12 @@ const structuredData = [
     serviceType: h.ad,
     url,
     areaServed: alan,
+    // Saha hizmetinde provider GERÇEK yetkili kuruluştur (Dijital OSGB'yi OSGB gibi göstermemek için; makine verisi, reklam metni değil).
+    // Dijital OSGB aracı (broker) olarak ayrıca belirtilir. 2026-11-29 marka kararı.
     provider: h.kapsam === 'saha'
       ? { '@type': 'Organization', name: isOrtagi.ad, address: isOrtagi.adres }
       : { '@type': 'Organization', name: site.name, url: site.url },
+    ...(h.kapsam === 'saha' ? { broker: { '@type': 'Organization', name: site.name, url: site.url } } : {}),
   },
   {
     '@context': 'https://schema.org',

@@ -1,0 +1,13 @@
+---
+/** Yayımlanmış bir katalog/rehbere sade metin bağlantısı (yayında değilse hiçbir şey basmaz). Pop-up/banner değil. */
+import { yayinBul } from '~/data/yayinlar';
+interface Props { slug: string; class?: string }
+const { slug, class: cls = '' } = Astro.props;
+const y = yayinBul(slug);
+---
+{y && (
+  <p class={`text-sm ${cls}`}>
+    <a class="font-semibold underline" href={`/yayinlar/${y.slug}/`}>{y.baslik}</a>
+    <span class="text-muted"> — PDF{y.sayfa ? `, ${y.sayfa} sayfa` : ''}</span>
+  </p>
+)}

@@ -37,7 +37,9 @@ const structuredData = [{
   name: `${site.name} — ${ilce.ad} OSGB hizmeti`,
   url: `${site.url}/osgb/${ilce.slug}/`,
   areaServed: { '@type': 'AdministrativeArea', name: `${ilce.ad}, ${ilce.il}` },
+  // provider = gerçek yetkili kuruluş (Dijital OSGB OSGB değildir); Dijital OSGB aracı olarak broker.
   provider: { '@type': 'Organization', name: isOrtagi.ad, address: isOrtagi.adres },
+  broker: { '@type': 'Organization', name: site.name, url: site.url },
 }];
 ---
 <Layout metadata={metadata}>
@@ -169,7 +171,7 @@ const structuredData = [{
 
   <CallToAction
     title="Yetkili OSGB altyapısıyla saha hizmeti"
-    subtitle={`Uzman ve hekim görevlendirmeleri Bakanlıkça yetkilendirilmiş çözüm ortağımız ${isOrtagi.ad} üzerinden yürütülür; eğitim, danışmanlık ve dokümantasyonu biz yönetiriz.`}
+    subtitle={`Uzman ve hekim görevlendirmeleri Bakanlık tarafından yetkilendirilmiş çözüm ortağımız aracılığıyla yürütülür; eğitim, danışmanlık ve dokümantasyonu biz yönetiriz.`}
     actions={[{ variant: 'primary', text: 'Teklif al', href: '/teklif-al/' }]}
   />
 </Layout>

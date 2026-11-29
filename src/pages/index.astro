@@ -19,7 +19,6 @@ import { mevzuatSayisi } from '~/data/mevzuat-listesi';
 import { sahaTecrubesi, sozlesmeGosterimi } from '~/data/katip-referanslar';
 import { paketler } from '~/data/paketler';
 import MobilUygulama from '~/components/MobilUygulama.astro';
-import { isOrtagi } from '~/data/site';
 
 // Ana sayfada gösterilecek altı hizmet. Tam liste hizmetler sayfasında;
 // burada en sık talep edilen ve satışa dönüşen başlıklar var.
@@ -113,8 +112,8 @@ const sektorGorseli = (dosya?: string) =>
         </div>
       </dl>
       <p class="mt-4 text-sm text-muted">
-        Yetki gerektiren saha hizmetleri, Bakanlıkça yetkilendirilmiş çözüm ortağımız {isOrtagi.ad}
-        (yetki belge no {isOrtagi.yetkiBelgeNo}) üzerinden yürütülür.
+        Yetki gerektiren saha hizmetleri, Bakanlık tarafından yetkilendirilmiş çözüm ortağımız aracılığıyla
+        yürütülür (<a class="underline" href="/hakkimizda/#kunye">künye</a>).
       </p>
     </Fragment>
   </Hero>
@@ -138,7 +137,7 @@ const sektorGorseli = (dosya?: string) =>
           {
             ust: "OSGB'nizi değiştirmeden",
             baslik: 'Mobil sağlık taraması',
-            metin: 'Sahra OSGB\'nin yetkili gezici aracıyla tetkikler iş yerinizde; sonuçlar mevcut işyeri hekiminize. Sözleşmeniz sürer.',
+            metin: 'Çözüm ortağımızın yetkili gezici aracıyla tetkikler iş yerinizde; sonuçlar mevcut işyeri hekiminize. Sözleşmeniz sürer.',
             href: '/mobil-saglik-taramasi/#osgb-degistirmeden',
             eylem: 'Tarama teklifi al',
           },
@@ -239,7 +238,7 @@ const sektorGorseli = (dosya?: string) =>
       })),
       {
         title: 'Mobil sağlık taraması',
-        description: 'Sahra OSGB\'nin yetkili gezici aracıyla işyerinizde: odyometri, akciğer grafisi, kan tahlilleri, görme taraması. OSGB\'nizi değiştirmeden.',
+        description: 'Yetkili gezici araçla işyerinizde: odyometri, akciğer grafisi, kan tahlilleri, görme taraması. OSGB\'nizi değiştirmeden.',
         icon: 'tabler:ambulance',
         callToAction: { text: 'Hizmeti incele', href: '/mobil-saglik-taramasi/' },
       },

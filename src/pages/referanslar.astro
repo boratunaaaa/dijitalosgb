@@ -2,7 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { site, isOrtagi, uzman } from '~/data/site';
-import { isOrtagiReferanslari, uzmanReferanslari, referansSayisi } from '~/data/referanslar';
+import { uzmanReferanslari } from '~/data/referanslar';
 import { katipReferanslari, katipReferansSayisi, sozlesmeGosterimi } from '~/data/katip-referanslar';
 
 // Liste hizmet SÖZLEŞMELERİNDEN çıkarıldı; aynı iş yeriyle birden fazla
@@ -12,7 +12,7 @@ const benzersizSayisi = new Set(katipReferanslari.map((k) => k.ad)).size;
 
 const metadata = {
   title: 'Referanslar — Hizmet Verilen Kurumlar',
-  description: `İSG uzmanı olarak görev alınan projeler ve saha hizmetini veren yetkili iş ortağımızın hizmet verdiği ${referansSayisi} kurum.`,
+  description: 'İSG uzmanı olarak görev alınan işyerleri ve projeler; tehlike sınıfına göre filtrelenebilir liste.',
 };
 
 const sayfaUrl = `${site.url}/referanslar/`;
@@ -164,36 +164,7 @@ const breadcrumb = {
       </ul>
     </div>
 
-    <div>
-      <h2 class="text-2xl font-bold font-heading text-heading mb-2">
-        İş ortağımızın hizmet verdiği kurumlar
-      </h2>
-      <p class="text-muted mb-6 max-w-3xl">
-        Saha iş sağlığı ve güvenliği hizmetleri, Çalışma ve Sosyal Güvenlik
-        Bakanlığı'ndan yetkili iş ortağımız <strong>{isOrtagi.ad}</strong> tarafından
-        veriliyor. Aşağıdaki {referansSayisi} kurum onun portföyüdür.
-      </p>
-      <p class="text-sm text-muted mb-4">
-        Renkli olanlar iki listede birden yer alıyor: hem iş ortağımızın portföyünde,
-        hem de doğrudan görev aldığımız kurumlar arasında.
-      </p>
-      <ul class="flex flex-wrap gap-2">
-        {
-          isOrtagiReferanslari.map((ad) => (
-            <li
-              class:list={[
-                'rounded-full px-3.5 py-1.5 text-sm',
-                uzmanReferanslari.includes(ad)
-                  ? 'bg-primary/10 text-primary font-semibold'
-                  : 'bg-gray-100 dark:bg-slate-800 text-default',
-              ]}
-            >
-              {ad}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    {/* 2026-11-29 marka kararı: çözüm ortağının müşteri portföyü pazarlama unsuru olarak gösterilmez (veri src/data/referanslar.ts'te duruyor). */}
 
     <div class="mt-14 rounded-2xl bg-primary/5 dark:bg-primary/10 ring-1 ring-primary/20 p-6 md:p-8">
       <h2 class="text-xl font-bold font-heading text-heading mb-2">Sizin işyeriniz hangi listede olurdu?</h2>

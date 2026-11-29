@@ -1,4 +1,5 @@
 ---
+import YayinBaglantisi from '~/components/YayinBaglantisi.astro';
 /**
  * 2027 İSG hizmet teklifi — Aralık sözleşme yenileme dönemi satış sayfası.
  *
@@ -16,7 +17,7 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import TalepFormu from '~/components/TalepFormu.astro';
 import MobilUygulama from '~/components/MobilUygulama.astro';
-import { site, isOrtagi } from '~/data/site';
+import { site } from '~/data/site';
 import { sozlesmeGosterimi } from '~/data/katip-referanslar';
 import { uzmanDakika, hekimDakika, tehlikeSiniflari } from '~/data/mevzuat';
 
@@ -71,7 +72,7 @@ const kutu = 'rounded-2xl border border-gray-200 p-5 dark:border-slate-700';
     <dl class="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-gray-200 pt-6 dark:border-slate-700 sm:grid-cols-4">
       <div>
         <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Saha hizmeti</dt>
-        <dd class="mt-1 font-semibold text-heading">{isOrtagi.ad} · {isOrtagi.yetkiBelgeNo}</dd>
+        <dd class="mt-1 font-semibold text-heading">Yetkili çözüm ortağımız aracılığıyla</dd>
       </div>
       <div>
         <dt class="text-xs font-semibold uppercase tracking-wider text-muted">Hizmet bölgesi</dt>
@@ -185,7 +186,7 @@ const kutu = 'rounded-2xl border border-gray-200 p-5 dark:border-slate-700';
         <p class="text-sm font-semibold uppercase tracking-wider text-primary">OSGB'nizi değiştirmeden</p>
         <h3 class="mt-2 text-xl font-bold text-heading">Yalnız mobil sağlık taraması</h3>
         <p class="mt-2 text-sm text-muted">
-          Mevcut sözleşmeniz sürerken Sahra OSGB'nin yetkili gezici aracıyla tetkikleri işyerinizde yaptırın; sonuçlar işyeri hekiminize iletilir.
+          Mevcut sözleşmeniz sürerken çözüm ortağımızın yetkili gezici aracıyla tetkikleri işyerinizde yaptırın; sonuçlar işyeri hekiminize iletilir.
         </p>
         <span class="mt-3 inline-block font-semibold text-primary group-hover:underline">Tarama teklifi al →</span>
       </a>
@@ -272,6 +273,11 @@ const kutu = 'rounded-2xl border border-gray-200 p-5 dark:border-slate-700';
     </TalepFormu>
   </section>
 
+  <section class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-lg font-bold text-heading">İndirilebilir belgeler</h2>
+    <YayinBaglantisi slug="kurumsal-hizmet-katalogu-2027" class="mt-2" />
+    <YayinBaglantisi slug="isveren-isg-denetim-rehberi-2027" class="mt-1" />
+  </section>
   <FAQs
     schema
     title="2027 teklifi hakkında"
@@ -287,7 +293,7 @@ const kutu = 'rounded-2xl border border-gray-200 p-5 dark:border-slate-700';
       },
       {
         title: 'Saha hizmetini kim veriyor?',
-        description: `İş güvenliği uzmanı ve işyeri hekimi görevlendirmesi gibi yetki gerektiren saha hizmetleri, Bakanlıkça yetkilendirilmiş çözüm ortağımız ${isOrtagi.ad} (yetki belge no ${isOrtagi.yetkiBelgeNo}) üzerinden yürütülür. ${site.name} bir OSGB değildir; eğitim, danışmanlık ve dokümantasyonu yönetir.`,
+        description: `İş güvenliği uzmanı ve işyeri hekimi görevlendirmesi gibi yetki gerektiren saha hizmetleri, Bakanlık tarafından yetkilendirilmiş çözüm ortağımız aracılığıyla yürütülür; ortağın unvanı ve yetki belge numarası teklif ve sözleşmede yazılır. ${site.name} bir OSGB değildir; eğitim, danışmanlık ve dokümantasyonu yönetir.`,
       },
       {
         title: 'Başka ildeki şubelerimiz için de teklif alabilir miyiz?',

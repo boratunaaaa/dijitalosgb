@@ -4,7 +4,7 @@ import HeroText from '~/components/widgets/HeroText.astro';
 import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import { site, isOrtagi } from '~/data/site';
+import { site } from '~/data/site';
 import { ilceler } from '~/data/ilceler';
 import { bolgeSektorSayfalari } from '~/data/bolge-sektor';
 
@@ -48,7 +48,7 @@ const metadata = { title: 'OSGB Hizmeti — İstanbul, Kocaeli, Tekirdağ' };
     <Fragment slot="content">
       <p>
         OSGB'ler kurulu oldukları il ve <strong>sınır komşusu illerde</strong> hizmet
-        verebilir; ötesi için o ilde şube açmak gerekir. İş ortağımız {isOrtagi.ad}
+        verebilir; ötesi için o ilde şube açmak gerekir. Çözüm ortağımız
         İstanbul'da olduğu için saha kapsamımız {site.hizmetIlleri.join(', ')}.
       </p>
       <p class="mt-3">

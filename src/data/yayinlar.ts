@@ -8,7 +8,8 @@
  *
  * KURAL: `yayinda: false` olan kayıt sitede HİÇBİR yerde görünmez (sayfası üretilmez, menüye girmez).
  * Kesinleşmemiş fiyat, tetkik kapsamı veya operasyonel taahhüt içeren belge yayımlanmaz.
- * Belgelerin nihai metni ayrıca iletilecek (2026-11-28 kullanıcı notu); buradaki kayıtlar yer tutucudur.
+ * 2026-11-29: ChatGPT satış paketinden 3 müşteri belgesi denetlenip yayımlandı (QR'lar ve mevzuat doğrulandı).
+ * OSGB iş ortaklığı belgesi ve satış metinleri halka açık YAYIMLANMAZ (Hub'da kullanılır).
  */
 export type YayinTuru = 'katalog' | 'isveren-rehberi';
 
@@ -36,29 +37,37 @@ export const yayinlar: Yayin[] = [
     slug: 'kurumsal-hizmet-katalogu-2027',
     tur: 'katalog',
     baslik: '2027 kurumsal İSG hizmet kataloğu',
-    ozet: '',
-    kapsam: [],
+    ozet: 'OSGB hizmetleri, mobil sağlık taraması, eğitim ve dokümantasyon, ölçüm ve periyodik kontroller: hizmet kapsamımızın iki sayfalık özeti.',
+    kapsam: ['Kurumsal İSG hizmetleri ve kapsam', 'Mevcut OSGB değişmeden mobil sağlık taraması', 'Ücretsiz OSGB hizmet değerlendirmesi', '2027 teklif talebi'],
     dosya: '/yayinlar/kurumsal-hizmet-katalogu-2027.pdf',
-    yayinda: false,
+    sayfa: 2,
+    tarih: '2026-11-29',
+    yayinda: true,
   },
   {
     slug: 'mobil-saglik-taramasi-katalogu',
     tur: 'katalog',
-    baslik: 'Mobil sağlık taraması hizmet kataloğu',
-    ozet: '',
-    kapsam: [],
+    baslik: 'Mobil sağlık taraması kataloğu 2027',
+    ozet: 'İşyerinde tetkik organizasyonu: odyometri, akciğer grafisi, kan tahlilleri ve görme taraması; planlama adımları ve periyodik muayene üst süreleri.',
+    kapsam: ['Tetkik türleri ve hangi durumda istendiği', 'Periyodik muayene genel üst süreleri (5/3/1 yıl)', 'Organizasyon adımları', 'Mevcut OSGB sözleşmesinin sürmesi'],
     dosya: '/yayinlar/mobil-saglik-taramasi-katalogu.pdf',
-    yayinda: false,
+    sayfa: 2,
+    tarih: '2026-11-29',
+    yayinda: true,
   },
   {
-    slug: 'isveren-isg-yukumlulukleri-rehberi',
+    slug: 'isveren-isg-denetim-rehberi-2027',
     tur: 'isveren-rehberi',
-    baslik: 'İşveren için İSG yükümlülükleri rehberi',
-    ozet: '',
-    kapsam: [],
-    dosya: '/yayinlar/isveren-isg-yukumlulukleri-rehberi.pdf',
-    yayinda: false,
+    baslik: 'İşveren İSG denetim rehberi 2027',
+    ozet: 'İK, idari işler ve satın alma ekipleri için: İSG-KATİP görevlendirme kontrolü, asgari aylık süreler, aylık kontrol listesi ve teklif karşılaştırırken sorulacak sorular.',
+    kapsam: ['İSG-KATİP kaydı ve belge sınıfı kontrolü', 'Çalışan başına asgari aylık süreler', 'Aylık kontrol listesi', 'Teklif ve sözleşme karşılaştırması'],
+    dosya: '/yayinlar/isveren-isg-denetim-rehberi-2027.pdf',
+    sayfa: 3,
+    tarih: '2026-11-29',
+    yayinda: true,
   },
 ];
+
+export const yayinBul = (slug: string) => yayinlar.find((y) => y.slug === slug && y.yayinda && y.ozet.trim());
 
 export const yayindakiler = yayinlar.filter((y) => y.yayinda && y.ozet.trim());
