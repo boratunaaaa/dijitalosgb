@@ -54,11 +54,11 @@ export const isOrtagi = {
  * YALNIZ UYGULAMADA BUGÜN ÇALIŞAN ÖZELLİKLER yazılır. Uygulamada müşteri
  * girişi, evrak arşivi veya ziyaret kaydı YOK; bunlar burada geçmez.
  * Mağaza bağlantıları boşken sayfa "mağaza onayı bekleniyor" der ve indirme
- * düğmesi basılmaz. 2026-11-27 itibarıyla iOS sürümü App Store incelemesinde.
+ * düğmesi basılmaz.
  */
 export const mobilUygulama = {
-  iosUrl: '',      // App Store onaylanınca doldur
-  androidUrl: '',  // Google Play yayınlanınca doldur
+  iosUrl: 'https://apps.apple.com/tr/app/dijital-osgb-i-sg-rehberi/id6839777616',
+  androidUrl: 'https://play.google.com/store/apps/details?id=com.dijitalosgb.app&hl=tr&gl=TR',
   ozellikler: [
     'İSG yükümlülük hesabı: uzman ve hekim için aylık en az süre, belge sınıfı, eğitim süresi',
     'Eğitim ve risk değerlendirmesi yenileme tarihi hesabı',
